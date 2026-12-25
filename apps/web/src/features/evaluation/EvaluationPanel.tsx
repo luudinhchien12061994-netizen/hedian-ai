@@ -1,11 +1,19 @@
-import { useEffect, useState } from "react";
-import { CheckCircle2, ChevronDown, HeartHandshake, Loader2, TriangleAlert } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { CheckCircle2, ChevronDown, Download, HeartHandshake, Loader2, SlidersHorizontal, TriangleAlert } from "lucide-react";
 import type { CareEvaluation, Evaluation, EvaluationGroup } from "@hedian/contracts";
 import { savingVerdict } from "@hedian/contracts";
 import { api } from "../../lib/api";
 import { CARE_META, TRAVEL_MODE_META } from "../../lib/constants";
 import { ToolDialog } from "../../components/WorkspaceTools";
 import { TOUR_ANCHORS, evaluationFacts } from "../../content/story";
+import {
+  buildResearchAuditCsv,
+  buildResearchAuditJson,
+  buildResearchAuditMarkdown,
+  computeEvaluationRigor,
+  runRouteCounterfactual,
+} from "./fairnessStats";
+import { V7_TRIALS } from "./v7TrialsData";
 
 // Five-city study: 15 seeded groups, every minute from real Amap routes (see apps/api/scripts/eval-fairness.ts).
 // Care study: paired withCare vs withoutCare over identical routes (GET /api/v1/evaluation/care).
@@ -504,8 +512,391 @@ function CareEvaluationView({ care }: { care: CareEvaluation }) {
   );
 }
 
+const fmtSecMin = (sec: number) => {
+  const s = Math.round(Math.abs(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}分${r ? `${r}秒` : ""}`;
+};
+
+const fmtSignedSec = (sec: number) => {
+  if (Math.abs(sec) < 0.5) return "0秒";
+  return `${sec > 0 ? "+" : "-"}${fmtSecMin(sec)}`;
+};
+
+function downloadTextFile(filename: string, content: string, mime: string) {
+  if (typeof document === "undefined" || typeof URL === "undefined") return;
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const DETOUR_CAPS: readonly (number | null)[] = [null, 3, 5, 8, 10, 15];
+
+function RouteCounterfactualLab() {
+  const [trialId, setTrialId] = useState<string>(V7_TRIALS[0]?.id ?? "beijing");
+  const [alpha, setAlpha] = useState<number>(0.55);
+  const [maxDetourMin, setMaxDetourMin] = useState<number | null>(null);
+
+  const trial = useMemo(
+    () => V7_TRIALS.find((t) => t.id === trialId) ?? V7_TRIALS[0],
+    [trialId],
+  );
+  const cf = useMemo(
+    () => runRouteCounterfactual(trial, { alpha, maxPersonalDetourMin: maxDetourMin }),
+    [trial, alpha, maxDetourMin],
+  );
+
+  // 2D SVG Pareto Scatter coordinates
+  const svgW = 460;
+  const svgH = 210;
+  const pad = { top: 18, right: 20, bottom: 30, left: 44 };
+  const plotW = svgW - pad.left - pad.right;
+  const plotH = svgH - pad.top - pad.bottom;
+
+  const allTotals = [
+    ...cf.candidates.map((c) => c.totalSec / 60),
+    ...(trial.timeComparable ? [cf.midpointTotalSec / 60] : []),
+  ];
+  const allMaxes = [
+    ...cf.candidates.map((c) => c.maxSec / 60),
+    ...(trial.timeComparable ? [cf.midpointMaxSec / 60] : []),
+  ];
+  const minX = Math.min(...allTotals);
+  const maxX = Math.max(...allTotals);
+  const minY = Math.min(...allMaxes);
+  const maxY = Math.max(...allMaxes);
+  const spanX = Math.max(2, maxX - minX);
+  const spanY = Math.max(2, maxY - minY);
+  const sx = (v: number) => pad.left + ((v - minX + spanX * 0.08) / (spanX * 1.16)) * plotW;
+  const sy = (v: number) => pad.top + plotH - ((v - minY + spanY * 0.08) / (spanY * 1.16)) * plotH;
+
+  const paretoPts = cf.candidates
+    .filter((c) => c.isPareto)
+    .sort((a, b) => a.totalSec - b.totalSec);
+  const paretoPath = paretoPts.map((p) => `${sx(p.totalSec / 60).toFixed(1)},${sy(p.maxSec / 60).toFixed(1)}`).join(" ");
+
+  return (
+    <div data-testid="fairness-whatif-lab" className="space-y-3 text-sm">
+      <div className="rounded-2xl border border-teal-200/80 bg-teal-50/50 p-3 text-xs leading-relaxed text-teal-950">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong className="text-slate-900">已核验路线秒数反事实实验室（0 外部调用）</strong>
+          <span className="rounded-full border border-teal-300 bg-white px-2 py-0.5 text-[10px] font-bold text-teal-900">
+            实验效用权重 α ≠ 生产 rankScores 公式
+          </span>
+        </div>
+        <p className="mt-1 text-[11px] text-slate-700">
+          严格基于 <code>docs/v7-trials.json</code> 中 8 组已核验高德原始路线秒数矩阵实时重算。拖动权重 <strong>α</strong> 或设置个人相对「合计最短店」的绕行上限，观察可行集剪枝、帕累托前沿与胜出门店相变；不含生产公式中的关怀加权、天气或千舆项。
+        </p>
+      </div>
+
+      {/* Group selector */}
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="选择已核验路线组">
+        {V7_TRIALS.map((t) => {
+          const active = t.id === trial.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTrialId(t.id)}
+              className={`min-h-[34px] rounded-xl border px-2.5 py-1 text-[11px] font-semibold transition ${
+                active
+                  ? "border-teal-700 bg-teal-700 text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-teal-300"
+              }`}
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Controls */}
+      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-slate-900">实验偏好权重 α（效率 ↔ 极值公平）</span>
+            <span className="font-mono font-extrabold text-teal-800">α = {alpha.toFixed(2)}</span>
+          </div>
+          <input
+            data-testid="lab-alpha-slider"
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={alpha}
+            onChange={(e) => setAlpha(Number(e.target.value))}
+            className="mt-2 w-full accent-teal-700"
+          />
+          <div className="mt-1 flex justify-between text-[10px] text-slate-600">
+            <span>0.00 偏全员合计最短</span>
+            <span>0.50 均衡</span>
+            <span>1.00 偏最远者最短</span>
+          </div>
+          {cf.phaseTransitions.length > 0 && (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 text-[10px]">
+              <span className="font-semibold text-slate-600">胜出相变点：</span>
+              {cf.phaseTransitions.map((pt, idx) => (
+                <button
+                  key={`${pt.alpha}-${idx}`}
+                  type="button"
+                  onClick={() => setAlpha(pt.alpha)}
+                  className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 font-semibold text-amber-900 hover:bg-amber-100"
+                >
+                  α={pt.alpha.toFixed(2)} → {pt.winnerName.slice(0, 10)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-3">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-slate-900">个人绕行上限（相对合计最短参照）</span>
+            <span className="font-mono text-[11px] font-bold text-teal-800">
+              可行 {cf.allowedCount} / {cf.totalCount} 店
+            </span>
+          </div>
+          <div data-testid="lab-detour-caps" className="mt-2 flex flex-wrap gap-1.5">
+            {DETOUR_CAPS.map((cap) => {
+              const selected = maxDetourMin === cap;
+              return (
+                <button
+                  key={String(cap)}
+                  type="button"
+                  onClick={() => setMaxDetourMin(cap)}
+                  className={`min-h-[34px] rounded-lg border px-2.5 text-[11px] font-bold transition ${
+                    selected
+                      ? "border-teal-700 bg-teal-700 text-white"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300"
+                  }`}
+                >
+                  {cap == null ? "不限" : `≤ ${cap} 分`}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
+            参照合计最短店：<strong>{cf.reference.name}</strong>（全员 {fmtSecMin(cf.reference.totalSec)}，最远{" "}
+            {fmtSecMin(cf.reference.maxSec)}）；本组千舆缓存命中：画像 {trial.qianyu.profileHits} · 圈{" "}
+            {trial.qianyu.isochroneHits}（新增 {trial.qianyu.creditsConsumed} 积分）。
+          </p>
+        </div>
+      </div>
+
+      {/* Live Pareto SVG + Winner Metrics */}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
+            <span className="font-bold text-slate-900">二维帕累托前沿（越靠左下越优）</span>
+            <span className="text-[10px] text-slate-600">横轴：全员合计（分） · 纵轴：最远者（分）</span>
+          </div>
+          <svg
+            data-testid="lab-pareto-svg"
+            viewBox={`0 0 ${svgW} ${svgH}`}
+            className="mt-2 h-auto w-full rounded-xl bg-slate-50/70"
+            role="img"
+            aria-label="全员合计与最远成员时长的帕累托前沿图"
+          >
+            {/* Axes */}
+            <line x1={pad.left} y1={pad.top} x2={pad.left} y2={pad.top + plotH} stroke="#CBD5E1" strokeWidth="1" />
+            <line x1={pad.left} y1={pad.top + plotH} x2={pad.left + plotW} y2={pad.top + plotH} stroke="#CBD5E1" strokeWidth="1" />
+            <text x={pad.left + plotW / 2} y={svgH - 6} textAnchor="middle" fontSize="10" fill="#475569">
+              全员合计用时（分钟）
+            </text>
+            <text x={12} y={pad.top + plotH / 2} textAnchor="middle" fontSize="10" fill="#475569" transform={`rotate(-90 12 ${pad.top + plotH / 2})`}>
+              最远者（分）
+            </text>
+            <text x={pad.left} y={svgH - 16} fontSize="9" fill="#64748B">{minX.toFixed(0)}</text>
+            <text x={pad.left + plotW} y={svgH - 16} textAnchor="end" fontSize="9" fill="#64748B">{maxX.toFixed(0)}</text>
+            <text x={pad.left - 5} y={pad.top + 6} textAnchor="end" fontSize="9" fill="#64748B">{maxY.toFixed(0)}</text>
+            <text x={pad.left - 5} y={pad.top + plotH} textAnchor="end" fontSize="9" fill="#64748B">{minY.toFixed(0)}</text>
+
+            {/* Pareto Frontier Polyline */}
+            {paretoPts.length >= 2 && (
+              <polyline
+                fill="none"
+                stroke="#0F766E"
+                strokeWidth="1.8"
+                strokeDasharray="4 3"
+                points={paretoPath}
+              />
+            )}
+
+            {/* Geometric midpoint reference */}
+            {trial.timeComparable && (
+              <g>
+                <rect
+                  x={sx(cf.midpointTotalSec / 60) - 4.5}
+                  y={sy(cf.midpointMaxSec / 60) - 4.5}
+                  width={9}
+                  height={9}
+                  fill="#D97706"
+                  transform={`rotate(45 ${sx(cf.midpointTotalSec / 60)} ${sy(cf.midpointMaxSec / 60)})`}
+                />
+                <text
+                  x={sx(cf.midpointTotalSec / 60) + 7}
+                  y={sy(cf.midpointMaxSec / 60) + 3}
+                  fontSize="9"
+                  fontWeight="700"
+                  fill="#92400E"
+                >
+                  直线中点
+                </text>
+              </g>
+            )}
+
+            {/* Candidate points */}
+            {cf.candidates.map((c) => {
+              const cx = sx(c.totalSec / 60);
+              const cy = sy(c.maxSec / 60);
+              const isWin = cf.winner?.name === c.name;
+              return (
+                <g key={c.name}>
+                  {isWin && <circle cx={cx} cy={cy} r={9} fill="#14B8A6" opacity={0.22} />}
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={isWin ? 5.5 : c.isPareto ? 4.5 : 3.5}
+                    fill={!c.allowed ? "#CBD5E1" : isWin ? "#0F766E" : c.isPareto ? "#0D9488" : "#64748B"}
+                    stroke={isWin ? "#042F2E" : "#FFFFFF"}
+                    strokeWidth={isWin ? 1.6 : 1}
+                  />
+                  {(isWin || c.name === cf.reference.name) && (
+                    <text
+                      x={cx > svgW - 120 ? cx - 8 : cx + 8}
+                      y={cy - 6}
+                      textAnchor={cx > svgW - 120 ? "end" : "start"}
+                      fontSize="9"
+                      fontWeight="700"
+                      fill={isWin ? "#0F766E" : "#334155"}
+                    >
+                      {c.name.slice(0, 8)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        {/* Winner Metrics Panel */}
+        <div className="flex flex-col justify-between rounded-2xl border border-teal-200/80 bg-white p-3 lg:col-span-5">
+          {cf.winner ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-bold text-white">
+                  当前实验胜出
+                </span>
+                <span className="font-mono text-[11px] font-bold text-teal-800">
+                  PoF = {cf.winner.pof.toFixed(4)}
+                </span>
+              </div>
+              <div className="text-sm font-extrabold text-slate-900">{cf.winner.name}</div>
+              <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div className="rounded-xl bg-teal-50/70 p-2">
+                  <div className="text-[10px] text-slate-600">最远成员</div>
+                  <div className="font-mono font-bold text-teal-900">{fmtSecMin(cf.winner.maxSec)}</div>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-2">
+                  <div className="text-[10px] text-slate-600">全员合计</div>
+                  <div className="font-mono font-bold text-slate-900">{fmtSecMin(cf.winner.totalSec)}</div>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-2">
+                  <div className="text-[10px] text-slate-600">Jain 公平指数（越近 1 越均）</div>
+                  <div className="font-mono font-bold text-slate-900">{cf.winner.jain.toFixed(4)}</div>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-2">
+                  <div className="text-[10px] text-slate-600">耗时基尼系数（越低越均）</div>
+                  <div className="font-mono font-bold text-slate-900">{cf.winner.gini.toFixed(4)}</div>
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-2 text-[10px] leading-relaxed text-slate-700">
+                相对合计最短店：全组净增{" "}
+                <strong className="font-mono">{fmtSignedSec(cf.winner.groupNetDeltaSec)}</strong>，最高单人绕行{" "}
+                <strong className="font-mono">{fmtSecMin(cf.winner.maxPersonalDetourSec)}</strong>。
+                {trial.timeComparable && (
+                  <>
+                    {" "}较直线中点最远变化{" "}
+                    <strong className="font-mono">{fmtSignedSec(cf.winner.maxSec - cf.midpointMaxSec)}</strong>。
+                  </>
+                )}
+              </div>
+            </div>
+          ) : (
+            <p className="text-xs font-semibold text-amber-900">
+              当前个人绕行上限下无可行候选，请放宽上限。
+            </p>
+          )}
+          <p className="mt-2 text-[10px] text-slate-500">
+            Jain 与基尼均基于原始路线秒数向量计算，仅用于展示群体耗时分布，不混同生产综合评分 J。
+          </p>
+        </div>
+      </div>
+
+      {/* Candidate Comparison Matrix */}
+      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table className="w-full min-w-[540px] text-left text-[11px]">
+          <thead className="bg-slate-50 text-slate-600">
+            <tr>
+              <th className="px-2.5 py-2 font-bold">候选地点</th>
+              <th className="whitespace-nowrap px-2.5 py-2 font-bold">状态</th>
+              <th className="whitespace-nowrap px-2.5 py-2 font-bold">最远 / 合计</th>
+              <th className="whitespace-nowrap px-2.5 py-2 font-bold">最高单人绕行</th>
+              <th className="whitespace-nowrap px-2.5 py-2 font-bold">PoF / Jain</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {cf.candidates.map((c) => {
+              const isWin = cf.winner?.name === c.name;
+              return (
+                <tr key={c.name} className={isWin ? "bg-teal-50/50" : !c.allowed ? "bg-slate-50/60 text-slate-400" : ""}>
+                  <td className="px-2.5 py-2 font-semibold text-slate-900">
+                    {c.name}
+                    {c.name === cf.reference.name && (
+                      <span className="ml-1.5 rounded bg-slate-100 px-1 py-0.5 text-[9px] font-bold text-slate-600">
+                        合计最短
+                      </span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap px-2.5 py-2">
+                    {!c.allowed ? (
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">超上限剪枝</span>
+                    ) : isWin ? (
+                      <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-bold text-white">当前胜出</span>
+                    ) : c.isPareto ? (
+                      <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-900">帕累托</span>
+                    ) : (
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600">被支配</span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap px-2.5 py-2 font-mono tabular-nums">
+                    {fmtSecMin(c.maxSec)} / {fmtSecMin(c.totalSec)}
+                  </td>
+                  <td className="whitespace-nowrap px-2.5 py-2 font-mono tabular-nums">
+                    {c.maxPersonalDetourSec > 0.5 ? `+${fmtSecMin(c.maxPersonalDetourSec)}` : "0秒"}
+                  </td>
+                  <td className="whitespace-nowrap px-2.5 py-2 font-mono tabular-nums">
+                    {c.pof.toFixed(3)} / {c.jain.toFixed(3)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export function EvaluationPanel({ onClose }: { onClose: () => void }) {
-  const [tab, setTab] = useState<"fairness" | "care">("fairness");
+  const [tab, setTab] = useState<"fairness" | "care" | "lab">("fairness");
   const [data, setData] = useState<Evaluation | null>(null);
   const [careData, setCareData] = useState<CareEvaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -533,7 +924,8 @@ export function EvaluationPanel({ onClose }: { onClose: () => void }) {
   }, []);
 
   const hasCareTab = Boolean(careData && careData.groups.length > 0);
-  const activeTab = hasCareTab ? tab : "fairness";
+  const activeTab = tab === "care" && !hasCareTab ? "fairness" : tab;
+  const rigor = useMemo(() => (data ? computeEvaluationRigor(data.groups) : null), [data]);
 
   const s = data?.summary;
   const facts = data ? evaluationFacts(data) : null;
@@ -567,33 +959,33 @@ export function EvaluationPanel({ onClose }: { onClose: () => void }) {
       title="五城固定路线评测"
       onClose={onClose}
     >
-      {/* Tabs: only shown when GET /api/v1/evaluation/care returns valid non-empty data */}
-      {hasCareTab && careData && (
-        <div
-          role="tablist"
-          aria-label="实测评测分页"
-          className="mb-3 inline-flex w-full rounded-xl border border-slate-200 bg-slate-100/80 p-1 sm:w-auto"
+      {/* Tabs: always show Five-City & Counterfactual Lab; add Care tab when API returns valid care groups */}
+      <div
+        role="tablist"
+        aria-label="实测评测分页"
+        className="mb-3 flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "fairness"}
+          onClick={() => setTab("fairness")}
+          className={`min-h-[38px] flex-1 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-none ${
+            activeTab === "fairness"
+              ? "bg-white text-teal-800 shadow-2xs"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "fairness"}
-            onClick={() => setTab("fairness")}
-            className={`min-h-[40px] flex-1 rounded-lg px-3.5 py-1.5 text-xs font-bold transition sm:min-h-[36px] sm:flex-none ${
-              activeTab === "fairness"
-                ? "bg-white text-teal-800 shadow-2xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            {facts ? `${facts.cities.length} 城 ${facts.groups} 组实测` : "固定路线评测"}
-          </button>
+          {facts ? `${facts.cities.length} 城 ${facts.groups} 组实测` : "固定路线评测"}
+        </button>
+        {hasCareTab && careData && (
           <button
             type="button"
             role="tab"
             data-testid="eval-tab-care"
             aria-selected={activeTab === "care"}
             onClick={() => setTab("care")}
-            className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition sm:min-h-[36px] sm:flex-none ${
+            className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-none ${
               activeTab === "care"
                 ? "bg-white text-rose-800 shadow-2xs"
                 : "text-slate-600 hover:text-slate-900"
@@ -602,11 +994,28 @@ export function EvaluationPanel({ onClose }: { onClose: () => void }) {
             <HeartHandshake className="h-3.5 w-3.5 shrink-0" />
             <span>关怀实测（{careData.groups.length} 组）</span>
           </button>
-        </div>
-      )}
+        )}
+        <button
+          type="button"
+          role="tab"
+          data-testid="eval-tab-lab"
+          aria-selected={activeTab === "lab"}
+          onClick={() => setTab("lab")}
+          className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-none ${
+            activeTab === "lab"
+              ? "bg-white text-teal-900 shadow-2xs"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+          <span>反事实实验室（{V7_TRIALS.length} 组）</span>
+        </button>
+      </div>
 
       {activeTab === "care" && careData ? (
         <CareEvaluationView care={careData} />
+      ) : activeTab === "lab" ? (
+        <RouteCounterfactualLab />
       ) : (
         <>
           {!data && !error && (
@@ -778,6 +1187,102 @@ export function EvaluationPanel({ onClose }: { onClose: () => void }) {
                     合点的取舍是：不让某一个人为大家省下的几分钟买单。
                   </div>
                 )}
+
+              {/* Exact Statistical Rigor & 1-Click Research Audit Pack Export */}
+              {rigor && (
+                <div
+                  data-testid="eval-statistical-rigor"
+                  className="rounded-2xl border border-teal-200/80 bg-white p-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">
+                      精确统计检验与可复核研究审计包（{rigor.sampleCount} 组配对）
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="export-audit-csv"
+                        onClick={() =>
+                          downloadTextFile(
+                            "hedian-v92-evaluation-audit.csv",
+                            buildResearchAuditCsv(rigor),
+                            "text/csv;charset=utf-8",
+                          )
+                        }
+                        className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-800 hover:border-teal-400 hover:bg-teal-50"
+                      >
+                        <Download className="h-3 w-3" />
+                        CSV
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="export-audit-json"
+                        onClick={() =>
+                          downloadTextFile(
+                            "hedian-v92-evaluation-audit.json",
+                            buildResearchAuditJson(rigor, careData?.summary ?? null),
+                            "application/json;charset=utf-8",
+                          )
+                        }
+                        className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-800 hover:border-teal-400 hover:bg-teal-50"
+                      >
+                        <Download className="h-3 w-3" />
+                        JSON
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="export-audit-md"
+                        onClick={() =>
+                          downloadTextFile(
+                            "hedian-v92-research-summary.md",
+                            buildResearchAuditMarkdown(rigor, careData?.summary ?? null),
+                            "text/markdown;charset=utf-8",
+                          )
+                        }
+                        className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2 py-1 text-[11px] font-bold text-teal-900 hover:bg-teal-100"
+                      >
+                        <Download className="h-3 w-3" />
+                        MD 摘要
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <div className="rounded-xl border border-teal-100 bg-teal-50/50 p-2.5 text-[11px]">
+                      <div className="font-mono text-sm font-extrabold text-teal-900">
+                        p = {rigor.vsMidpoint.wilcoxonP.toFixed(4)}
+                      </div>
+                      <div className="font-semibold text-slate-800">相对几何中点（精确 Wilcoxon）</div>
+                      <div className="mt-0.5 font-mono text-[10px] text-slate-600">
+                        95% CI [{rigor.vsMidpoint.ci95[0].toFixed(2)}, {rigor.vsMidpoint.ci95[1].toFixed(2)}] 分
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-teal-100 bg-teal-50/50 p-2.5 text-[11px]">
+                      <div className="font-mono text-sm font-extrabold text-teal-900">
+                        p = {rigor.vsMinTotal.allMaxWilcoxonP.toFixed(4)}
+                      </div>
+                      <div className="font-semibold text-slate-800">
+                        相对合计最短（{rigor.vsMinTotal.sameVenueCount} 同店 / {rigor.vsMinTotal.switchedCount} 换店）
+                      </div>
+                      <div className="mt-0.5 font-mono text-[10px] text-slate-600">
+                        95% CI [{rigor.vsMinTotal.allMaxSavedCi95[0].toFixed(2)}, {rigor.vsMinTotal.allMaxSavedCi95[1].toFixed(2)}] 分
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-[11px]">
+                      <div className="font-mono text-sm font-extrabold text-slate-900">
+                        PoF = {rigor.vsMinTotal.pofMean.toFixed(4)}
+                      </div>
+                      <div className="font-semibold text-slate-800">公平代价比（首选总时 / 合计最短总时）</div>
+                      <div className="mt-0.5 font-mono text-[10px] text-slate-600">
+                        峰值 {rigor.vsMinTotal.pofMax.toFixed(4)}（{rigor.vsMinTotal.pofMaxGroupId}）
+                      </div>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
+                    口径：以整组为配对单位，10,000 次确定性 Bootstrap（种子 20261208）与精确符号秩枚举；仅描述该 15 组固定样本的抽样不确定性，不作全城或全国因果外推。
+                  </p>
+                </div>
+              )}
 
               {worse.map((g) => (
                 <div

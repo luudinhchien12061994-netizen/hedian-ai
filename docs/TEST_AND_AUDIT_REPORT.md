@@ -7,10 +7,10 @@
 ## 结论
 
 - TypeScript：`packages/contracts`、`packages/spatial-core`、`apps/api`、`apps/web` 四个工作区类型检查通过；API `tsc -p tsconfig.build.json` 通过。
-- 自动化测试：API **131 项**、`spatial-core` **7 项**、Web **70 项**，合计 **208 项通过，0 项失败**。
-- 本轮新增：`apps/api/test/nl-regression.test.ts` **25 项**；`apps/api/test/static-cache.test.ts` **4 项**。
+- 自动化测试：API **131 项**、`spatial-core` **7 项**、Web **76 项**，合计 **214 项通过，0 项失败**。
+- 本轮新增：`apps/api/test/nl-regression.test.ts` **25 项**；`apps/api/test/static-cache.test.ts` **4 项**；`apps/web/test/fairness-stats.test.ts` **5 项**（统计检验、路线反事实与研究审计包导出）；`apps/web/test/v92-polish.test.ts` 扩充至 **11 项**。
 - `node scripts/verify-evidence.mjs`：通过。它只读取仓库内路线档案和契约函数，不访问地图服务。
-- `verify-v9.mjs`：双端验收脚本已保留为可运行入口，包含浏览器 fixture、响应式截图、Canvas 像素检查、房间拒绝/撤回/改约/重新接受/定案和导航 URI 断言；本次报告未把该浏览器录制脚本冒充为 208 项单元回归。
+- `verify-v9.mjs`：双端验收脚本已保留为可运行入口，包含浏览器 fixture、响应式截图、Canvas 像素检查、房间拒绝/撤回/改约/重新接受/定案和导航 URI 断言；本次报告未把该浏览器录制脚本冒充为 214 项单元回归。
 
 ## TypeScript 检查
 
@@ -49,19 +49,20 @@
 
 `spatial.test.ts`：网格、预算中位数、负担与方差、生活圈覆盖、帕累托、几何并集、微行程。
 
-### Web：70 项
+### Web：76 项
 
 | 文件 | 通过 |
 | --- | ---: |
 | `beijing1-case.test.ts` | 9 |
 | `chengdu-case.test.ts` | 1 |
+| `fairness-stats.test.ts` | 5 |
 | `frontier.test.ts` | 8 |
 | `place-text.test.ts` | 2 |
 | `projection.test.ts` | 4 |
 | `trajectory.test.ts` | 18 |
 | `v5-evidence.test.ts` | 10 |
 | `v51-qianyu-wording.test.ts` | 8 |
-| `v92-polish.test.ts` | 7 |
+| `v92-polish.test.ts` | 11 |
 
 ## 新增离线自然语言回归
 
@@ -120,7 +121,7 @@
 ## 仍未验证
 
 - 付费收入、付费企业签约和商户核销结算均为 0；
-- 208 项自动化通过不代表 208 场真人试用；
+- 214 项自动化通过不代表 214 场真人试用；
 - 五城样本不代表全国、全城或所有时段；
 - 500 米网格降低精确位置暴露，但不承诺绝对匿名；
 - 千舆 500 米观测窗口不是实时客流，官方 MCP 探活不是业务找店成功；

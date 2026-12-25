@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Briefcase,
+  Calculator,
   CheckCircle2,
   HeartHandshake,
   Info,
@@ -20,6 +21,17 @@ interface Props {
 export function ValuePage({ onClose, onStartTour, onEnterDemo }: Props) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
+  const [teamSize, setTeamSize] = useState(8);
+  const [monthlyEvents, setMonthlyEvents] = useState(4);
+  const [chatMinutes, setChatMinutes] = useState(35);
+  const [adoptionPct, setAdoptionPct] = useState(60);
+
+  const savedCoordPerEventMin = Math.max(0, chatMinutes - 10);
+  const monthlySavedOrgMin = Math.round(monthlyEvents * savedCoordPerEventMin * (adoptionPct / 100));
+  const annualSavedOrgHours = Number(((monthlySavedOrgMin * 12) / 60).toFixed(1));
+  const annualCostLow = Math.round(annualSavedOrgHours * 80);
+  const annualCostHigh = Math.round(annualSavedOrgHours * 150);
+  const annualParticipantTrips = Math.round(teamSize * monthlyEvents * 12 * (adoptionPct / 100));
 
   useEffect(() => {
     prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -176,6 +188,162 @@ export function ValuePage({ onClose, onStartTour, onEnterDemo }: Props) {
             <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
               成本结构：{VALUE.business.cost}
             </p>
+          </section>
+
+          {/* 2.5 Dual-Track Transparent Value Ledger & Admin ROI Scenario Calculator */}
+          <section
+            data-testid="dual-track-value-lab"
+            className="rounded-3xl border border-teal-200/80 bg-white p-4 shadow-2xs sm:p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-slate-900">
+                <Calculator className="h-5 w-5 shrink-0 text-teal-700" />
+                <h3 className="text-sm font-extrabold sm:text-base">
+                  双轨透明价值账本与企业行政情景测算
+                </h3>
+              </div>
+              <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+                当前付费收入 = ¥0
+              </span>
+            </div>
+
+            {/* Track 1: Verified Social / Fairness Measurements */}
+            <div className="mt-3.5">
+              <div className="text-xs font-bold text-teal-900">
+                轨道一 · 实测社会与公平外部性（仅描述已核验固定样本与武汉两场试用，非全城因果外推）
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-2.5">
+                  <div className="font-mono text-base font-extrabold tabular-nums text-teal-900">−4.86 分</div>
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-800">长辈出站步行/组</div>
+                  <div className="mt-0.5 text-[10px] text-slate-600">6 组中 4 组可比（产品参数，非医学标准）</div>
+                </div>
+                <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-2.5">
+                  <div className="font-mono text-base font-extrabold tabular-nums text-teal-900">−10.92 分</div>
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-800">最远成员减负/组</div>
+                  <div className="mt-0.5 text-[10px] text-slate-600">95% CI [6.46, 15.40] · p=0.0012</div>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <div className="font-mono text-base font-extrabold tabular-nums text-slate-900">1.0375</div>
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-800">公平代价比 PoF</div>
+                  <div className="mt-0.5 text-[10px] text-slate-600">较合计最短仅多 3.75% 总时长</div>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5">
+                  <div className="font-mono text-base font-extrabold tabular-nums text-slate-900">10 / 11</div>
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-800">武汉自报到店人次</div>
+                  <div className="mt-0.5 text-[10px] text-slate-600">T03 两位绕路独立成员本人接受</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Track 2: Transparent Adjustable Admin ROI Scenario Calculator */}
+            <div
+              data-testid="admin-roi-calculator"
+              className="mt-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-900">
+                  轨道二 · 企业团建 / 跨区行政组织耗时情景估算（参数可调）
+                </span>
+                <span className="text-[10px] font-semibold text-amber-900">
+                  情景假设模型 · 非已实现营收或客户承诺
+                </span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="block rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                  <div className="flex justify-between">
+                    <span className="font-semibold text-slate-700">单场团队人数</span>
+                    <strong className="font-mono text-teal-800">{teamSize} 人</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={4}
+                    max={30}
+                    step={1}
+                    value={teamSize}
+                    onChange={(e) => setTeamSize(Number(e.target.value))}
+                    className="mt-1.5 w-full accent-teal-700"
+                  />
+                </label>
+
+                <label className="block rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                  <div className="flex justify-between">
+                    <span className="font-semibold text-slate-700">月均跨区团建 / 聚餐场次</span>
+                    <strong className="font-mono text-teal-800">{monthlyEvents} 场/月</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={12}
+                    step={1}
+                    value={monthlyEvents}
+                    onChange={(e) => setMonthlyEvents(Number(e.target.value))}
+                    className="mt-1.5 w-full accent-teal-700"
+                  />
+                </label>
+
+                <label className="block rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                  <div className="flex justify-between">
+                    <span className="font-semibold text-slate-700">假设传统群聊协调耗时</span>
+                    <strong className="font-mono text-teal-800">{chatMinutes} 分钟/场</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={15}
+                    max={60}
+                    step={5}
+                    value={chatMinutes}
+                    onChange={(e) => setChatMinutes(Number(e.target.value))}
+                    className="mt-1.5 w-full accent-teal-700"
+                  />
+                </label>
+
+                <label className="block rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                  <div className="flex justify-between">
+                    <span className="font-semibold text-slate-700">假设组织采用率</span>
+                    <strong className="font-mono text-teal-800">{adoptionPct}%</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={20}
+                    max={100}
+                    step={10}
+                    value={adoptionPct}
+                    onChange={(e) => setAdoptionPct(Number(e.target.value))}
+                    className="mt-1.5 w-full accent-teal-700"
+                  />
+                </label>
+              </div>
+
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div className="rounded-xl border border-teal-200/80 bg-white p-2.5">
+                  <div className="text-[10px] font-semibold text-slate-500">估算年度省下行政组织工时</div>
+                  <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-teal-900">
+                    {annualSavedOrgHours} 小时/年
+                  </div>
+                  <div className="text-[10px] text-slate-600">月均约 {monthlySavedOrgMin} 分钟（假设单场筹备 10 分）</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-2.5">
+                  <div className="text-[10px] font-semibold text-slate-500">组织工时情景折算区间</div>
+                  <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-slate-900">
+                    ¥{annualCostLow.toLocaleString()}–¥{annualCostHigh.toLocaleString()}
+                  </div>
+                  <div className="text-[10px] text-slate-600">按 ¥80–¥150/小时行政时薪估算</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-2.5">
+                  <div className="text-[10px] font-semibold text-slate-500">覆盖年度跨区出行人次</div>
+                  <div className="mt-0.5 font-mono text-base font-extrabold tabular-nums text-slate-900">
+                    {annualParticipantTrips.toLocaleString()} 人次/年
+                  </div>
+                  <div className="text-[10px] text-slate-600">每场均可导出匿名公平归档报告</div>
+                </div>
+              </div>
+
+              <p className="mt-2.5 text-[10px] leading-relaxed text-slate-600">
+                公式透明：年度省时 = 月场次 × max(0, 传统耗时 − 10 分) × 采用率 × 12 ÷ 60（10 分钟参照武汉 T03 从建房至定案 10 分 33 秒）。此估算不代表实收营收、不证明一定快于微信群聊，真实对比需赛后在对照组中验证。
+              </p>
+            </div>
           </section>
 
           {/* 3. Current Stage (Honest Disclosure) */}

@@ -582,8 +582,31 @@ export function ResultsPanel({
               ? "路线预算已核验并已定案"
               : "路线预算已核验，定案看本人回复"
             : "存在超限项"}
-          ；评分公式前后端可复算。
+          ；本轮评分账本可按已披露权重逐项复核。
         </p>
+
+        {/* Compact Runtime Evidence & Dataflow Strip */}
+        <div
+          data-testid="runtime-evidence-strip"
+          className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1 text-[10px] text-slate-600"
+        >
+          <span className="font-semibold text-slate-800">运行证据</span>
+          <span className="font-mono tabular-nums">
+            {typeof result.audit?.physicalCalls === "number" && typeof result.audit?.cacheHits === "number"
+              ? `实调 ${result.audit.physicalCalls} · 缓存 ${result.audit.cacheHits}`
+              : "审计未记录"}
+          </span>
+          <span className="font-mono tabular-nums">
+            千舆新增 {result.audit?.qianyu?.creditsConsumed ?? 0} 积分
+            {result.audit?.qianyu
+              ? `（缓存画像 ${result.audit.qianyu.profileHits} · 圈 ${result.audit.qianyu.isochroneHits}）`
+              : ""}
+          </span>
+          <span>
+            入账权重：天气 {result.weights.weather > 0 ? `${(result.weights.weather * 100).toFixed(0)}%` : "0%"} · 千舆{" "}
+            {result.weights.vibrancy > 0 ? `${(result.weights.vibrancy * 100).toFixed(0)}%` : "0%"}
+          </span>
+        </div>
 
         {!result.audit?.fullComparison&&!!result.audit?.dominatedCount && (
           <p className="mt-1 text-[11px] text-slate-600">{mode === 'hexie' ? `另有 ${result.audit.dominatedCount} 处被淘汰：总有别的住处让每个人的通勤负担都不更重，15 分钟生活圈也不更差。` : `另有 ${result.audit.dominatedCount} 个地点被淘汰：总有别的地点让每个人的出行负担都不更重。`}</p>

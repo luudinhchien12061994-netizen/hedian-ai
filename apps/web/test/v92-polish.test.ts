@@ -92,4 +92,28 @@ test("MeetupDecision renders restrained finalized confirmation card without leak
   assert.match(md, /这次，见面地点一起定了/);
   assert.match(md, /集合地点已定，路上见/);
   assert.match(md, /不含成员出发地/);
+  assert.match(md, /僵局最小让步备选/);
+  assert.match(md, /不泄露拒绝者/);
+  assert.match(md, /对你个人：/);
+});
+
+test("ResultsPanel, DecisionChain, and ValuePage implement overtake precision upgrades with honest disclaimers", () => {
+  const rp = readFileSync(new URL("../src/features/spatial/ResultsPanel.tsx", import.meta.url), "utf8");
+  assert.match(rp, /本轮评分账本可按已披露权重逐项复核/);
+  assert.doesNotMatch(rp, /评分公式前后端可复算/);
+  assert.match(rp, /data-testid="runtime-evidence-strip"/);
+  const dc = readFileSync(new URL("../src/features/chain/DecisionChain.tsx", import.meta.url), "utf8");
+  assert.match(dc, /data-testid="dataflow-audit-note"/);
+  assert.match(dc, /不作为随机消融因果证明/);
+  const vp = readFileSync(new URL("../src/features/story/ValuePage.tsx", import.meta.url), "utf8");
+  assert.match(vp, /data-testid="dual-track-value-lab"/);
+  assert.match(vp, /data-testid="admin-roi-calculator"/);
+  assert.match(vp, /当前付费收入 = ¥0/);
+  assert.match(vp, /情景假设模型/);
+  const ev = readFileSync(new URL("../src/features/evaluation/EvaluationPanel.tsx", import.meta.url), "utf8");
+  assert.match(ev, /data-testid="eval-tab-lab"/);
+  assert.match(ev, /data-testid="fairness-whatif-lab"/);
+  assert.match(ev, /data-testid="eval-statistical-rigor"/);
+  assert.match(ev, /data-testid="export-audit-csv"/);
+  assert.match(ev, /实验效用权重 α ≠ 生产 rankScores 公式/);
 });

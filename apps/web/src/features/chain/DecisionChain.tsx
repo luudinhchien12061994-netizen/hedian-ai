@@ -751,6 +751,12 @@ export function DecisionChain({
               </tbody>
             </table>
           </div>
+          <p
+            data-testid="dataflow-audit-note"
+            className="mt-2 text-[10px] leading-relaxed text-slate-600"
+          >
+            数据流口径：上表统计直出本轮服务端 job 审计字段；千舆缓存命中仅表明历史观测字段在本轮可用（组内齐全才进入活力权重，不齐则归零重归一），不代表实时客流，亦不作为随机消融因果证明。
+          </p>
         </div>
       )}
 

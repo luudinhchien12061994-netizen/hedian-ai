@@ -9,7 +9,7 @@
 | [四章方案](docs/HeDian-AI-V9.2-Proposal.md) · [答辩手册](docs/chief-defense-playbook-v92.md) · [提交清单](docs/submission-checklist-v92.md) · [审计报告](docs/TEST_AND_AUDIT_REPORT.md) | 方案、答辩、交付和回归证据 |
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9+-3178C6?logo=typescript&logoColor=white)
-![Automated Tests](https://img.shields.io/badge/automated%20tests-208%20passing-2ea44f)
+![Automated Tests](https://img.shields.io/badge/automated%20tests-214%20passing-2ea44f)
 [![Live HTTPS](https://img.shields.io/badge/live%20HTTPS-47.110.60.37-0a66c2)](https://47.110.60.37)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-hedian--ai-181717?logo=github)](https://github.com/luudinhchien12061994-netizen/hedian-ai)
 [![MIT License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
@@ -87,6 +87,10 @@ API 离线启动可使用空密钥和 `QIANYU_CREDIT_HARD_CAP=0`；不要把 `.e
 | 真人 T02 | 武汉光谷 6 人：独立 5、房主 1，16 分 33 秒定案；19:30 出发、20:14 集合，自报 5 人到店 |
 | 真人 T03 | 武汉跨区 5 人：独立 4、房主 1，10 分 33 秒定案。需本人许可的 2 位独立成员分别多走 28:18、19:45 且自主接受；最远少 5:02，全组合计多 39:42，自报 5 人全部到店 |
 
+五城评测的组级配对检验：相对几何中点平均节省 10.92 分钟，Bootstrap 95% CI `[6.46, 15.40]` 分钟、精确 Wilcoxon `p = 0.0012`；相对合计最短门店平均节省 1.88 分钟，95% CI `[0.34, 3.84]` 分钟、`p = 0.0156`。PoF 定义为首选/合计最短全组总用时比，均值 `1.0375`、最大 `1.1709`（深圳第 1 组）。它描述固定 15 组配对样本的不确定性，不代表全城或全国因果外推。
+
+评测页研究审计包支持 CSV、JSON、Markdown 导出；路线秒数反事实实验只基于 8 组已核验原始矩阵扫描 α 与个人上限，不等同生产 `rankScores`。拒绝后可按需呈现许可最少、最大绕行降幅优先的备选，不暴露拒绝者；切换后仍按原版本重新协商。价值测算台分列调用成本和企业行政 ROI 情景，实际付费收入仍为 0，ROI 是参数可调估算而非已验证收益。
+
 武汉线下两场共 11 人次参与，自报 10 人到店。内部武汉光谷 3 人仿真只验拒绝、撤回和重新接受状态，不计真人。到店与复用意愿均为参与者自报，不代表导航点击、定位签到、核销或付费。当前收入为 0，无付费企业签约、无商户核销结算。
 
 ## Windows 快速启动
@@ -123,7 +127,7 @@ pnpm start
 
 ## 本轮只读回归
 
-2026 年 12 月 25 日在本地源码运行：`node scripts/verify-evidence.mjs` 通过；contracts、spatial-core、api、web 四个 TypeScript 工作区及 API 构建类型检查通过；API **131** 项、spatial-core **7** 项、web **70** 项，共 **208** 项自动化测试通过，0 项失败。自动化测试数不是真人试用数。离线结果不等于新时间或新地点的当前路线。完整分项见 [TEST_AND_AUDIT_REPORT.md](docs/TEST_AND_AUDIT_REPORT.md)。
+2026 年 12 月 25 日在本地源码运行：`node scripts/verify-evidence.mjs` 通过；contracts、spatial-core、api、web 四个 TypeScript 工作区及 API 构建类型检查通过；API **131** 项、spatial-core **7** 项、web **76** 项，共 **214** 项自动化测试通过，0 项失败。自动化测试数不是真人试用数。离线结果不等于新时间或新地点的当前路线。完整分项见 [TEST_AND_AUDIT_REPORT.md](docs/TEST_AND_AUDIT_REPORT.md)。
 
 ## 代码与证据索引
 

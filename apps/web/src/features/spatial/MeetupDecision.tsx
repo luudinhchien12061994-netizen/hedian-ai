@@ -44,12 +44,22 @@ export function MeetupDecision({room,result,hub,refresh,select,pending,openRepor
   const awaitingSeats=Object.keys(room.pendingSeats??{}).length;
   const proposal=room.agreement?.jobId===result.jobId?result.candidates.find(c=>c.candidateId===room.proposalId):null;
   const blocked=awaitingSeats>0||!consent||unanswered>0||consent.declined>0||(!isOriginal&&!known);
+  const currentMaxDetour=known?Math.max(0,...diffs.map(d=>d.diff??0)):0;
+  const currentTotal=totalMinutes(hub);
   const alternatives=consent?.declined?result.candidates.flatMap(other=>{
     if(!other.feasible||other.candidateId===hub.candidateId||!room.agreement?.allowedCandidateIds?.includes(other.candidateId))return [];
     const reply=room.decisionConsents?.find(item=>item.candidateId===other.candidateId);
     if(!reply||reply.declined)return [];
-    return [{other,waiting:reply.required-reply.accepted,original:other.candidateId===original?.candidateId}];
-  }).sort((a,b)=>a.waiting-b.waiting||Number(b.original)-Number(a.original)||a.other.maxRawMinutes-b.other.maxRawMinutes).slice(0,3):[];
+    const otherDiffs=other.members.map(leg=>{
+      const previous=referenceRows.find(r=>r.memberId===leg.memberId);
+      return {memberId:leg.memberId,diff:previous?.rawMinutes==null?null:leg.rawMinutes-previous.rawMinutes};
+    });
+    const maxDetour=known?Math.max(0,...otherDiffs.map(d=>d.diff??0)):0;
+    const detourDrop=known?currentMaxDetour-maxDetour:0;
+    const totalDiffVsHub=totalMinutes(other)-currentTotal;
+    const ownDiff=otherDiffs.find(d=>d.memberId===room.selfMemberId)?.diff??null;
+    return [{other,waiting:reply.required-reply.accepted,original:other.candidateId===original?.candidateId,maxDetour,detourDrop,totalDiffVsHub,ownDiff}];
+  }).sort((a,b)=>a.waiting-b.waiting||a.maxDetour-b.maxDetour||Number(b.original)-Number(a.original)||a.other.maxRawMinutes-b.other.maxRawMinutes).slice(0,3):[];
   const personal=diffs.find(d=>d.leg.memberId===room.selfMemberId);
   const trade=diffs.some(d=>d.diff!==null&&d.diff>0)&&diffs.some(d=>d.diff!==null&&d.diff<0);
   const title=decision?'已确认集合地点':!original?'本轮可行地点':isOriginal?'可以保留原店':!known?'原店未核实，先看已核验方案':!original.eligible?'原店未通过，建议换到':trade?'有人省时，也有人要多走':hub.maxRawMinutes<beforeMax?'换到这里，最长行程更短':'这家未缩短最长行程，可保留原店';
@@ -109,11 +119,35 @@ export function MeetupDecision({room,result,hub,refresh,select,pending,openRepor
       {owner&&<p>房主代填 {room.managedSeats?.length??0} 人，不计入本人许可。投票不能替代接受。</p>}
       {owner&&room.agreement&&proposal?.candidateId!==hub.candidateId&&<button type="button" className="inline-flex min-h-10 items-center gap-1 font-bold text-teal-900" disabled={busy} onClick={()=>void run(()=>api.propose(room.room.roomId,{jobId:result.jobId,candidateId:hub.candidateId,revision:room.agreement!.revision}),'提议已同步至房间')}><Send size={14}/>向成员征询这家</button>}
     </div>}
-    {!decision&&!pending&&!preview&&!!consent?.declined&&<div data-testid="decision-alternatives" className="space-y-1">
-      <strong>仍符合本轮约定的备选</strong>
-      {alternatives.length?alternatives.map(({other,waiting,original})=><button key={other.candidateId} type="button" onClick={()=>select(other.candidateId)} className="flex min-h-12 w-full items-center justify-between gap-2 border-b border-slate-200 text-left text-teal-800">
-        <span><b>{original?'保留原店 · ':''}{other.center.name}</b><br/>最长 {duration(other.maxRawMinutes)} · {waiting?`还需 ${waiting} 人回复`:'无待补许可'}</span><ArrowRight className="shrink-0" size={16}/>
-      </button>):<p>暂无其他已核验地点。可调整出行方式或出发时间后重算，旧表态不会沿用。</p>}
+    {!decision&&!pending&&!preview&&!!consent?.declined&&<div data-testid="decision-alternatives" className="space-y-1.5 rounded-xl border border-teal-200/80 bg-teal-50/40 p-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <strong className="text-slate-900">僵局最小让步备选</strong>
+        <span className="text-[10px] font-medium text-slate-600">仅复用本轮已核验候选 · 切换后须重新征询，不泄露拒绝者</span>
+      </div>
+      {alternatives.length?alternatives.map(({other,waiting,original,maxDetour,detourDrop,totalDiffVsHub,ownDiff})=><button key={other.candidateId} type="button" onClick={()=>select(other.candidateId)} className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-white px-2.5 py-2 text-left text-teal-900 transition hover:border-teal-400">
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-1.5">
+            <b className="text-slate-900">{original?'保留原店 · ':''}{other.center.name}</b>
+            <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${waiting?'bg-amber-100 text-amber-900':'bg-teal-100 text-teal-900'}`}>
+              {waiting?`还需 ${waiting} 人回复`:'免补许可'}
+            </span>
+          </span>
+          <span className="mt-0.5 block text-[11px] text-slate-600">
+            最长 {duration(other.maxRawMinutes)}
+            {known&&maxDetour>0.08?` · 最高单人多走 ${duration(maxDetour)}`:known?' · 无人较参照多走':''}
+            {known&&detourDrop>0.08?`（较当前压降 ${duration(detourDrop)}）`:''}
+            {` · 全员较当前${delta(totalDiffVsHub)}`}
+          </span>
+          {consent.ownChoice==='decline'&&personal?.diff!=null&&ownDiff!=null&&(
+            <span className="mt-0.5 block text-[11px] font-semibold text-teal-800">
+              对你个人：{delta(personal.diff)} → {delta(ownDiff)}
+            </span>
+          )}
+        </span>
+        <ArrowRight className="shrink-0 text-teal-700" size={16}/>
+      </button>):<p className="text-slate-700">
+        当前无其他已核验可行备选。{known&&currentMaxDetour>0.08?`本候选最高单人增量为 ${duration(currentMaxDetour)}，`:''}可保留原店、调整出行方式或出发时间后重算，旧表态不会沿用。
+      </p>}
     </div>}
     {note&&<p role="status" className="break-all whitespace-pre-line font-medium text-teal-800">{note}</p>}
     <div className="grid grid-cols-3 divide-x divide-teal-200 rounded-lg bg-teal-50 py-2 text-center text-teal-950">
