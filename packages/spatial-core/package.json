@@ -1,0 +1,5 @@
+{
+  "name":"@hedian/spatial-core","private":true,"version":"0.1.0","type":"module","exports":"./src/index.ts",
+  "scripts":{"typecheck":"tsc","build":"tsc","test":"node --test test/*.test.ts"},
+  "dependencies":{"@hedian/contracts":"workspace:*","polygon-clipping":"^0.15.7"}
+}

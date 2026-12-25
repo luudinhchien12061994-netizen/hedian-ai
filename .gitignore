@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# Database & runtime cache
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.db
+*.db-wal
+*.db-shm
+deploy/hedian-seed.db
+*.sqlite
+*.sqlite3
+
+# Build outputs & large recordings
+dist/
+apps/*/dist/
+packages/*/dist/
+build/
+.vite/
+.turbo/
+*.log
+docs/*.mp4
+docs/*.mov

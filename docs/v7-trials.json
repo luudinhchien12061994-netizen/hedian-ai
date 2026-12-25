@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "beijing",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "望京站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "西二旗站",
+        "mode": "driving",
+        "limit": 100
+      },
+      {
+        "station": "国贸站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "中关村站",
+        "mode": "bicycling",
+        "limit": 100
+      }
+    ],
+    "durationMs": 1544,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 2
+      },
+      "/v3/place/around": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 0,
+        "cacheHits": 18
+      },
+      "/v3/direction/driving": {
+        "sent": 0,
+        "cacheHits": 6
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 0,
+        "cacheHits": 16
+      },
+      "/v4/direction/bicycling": {
+        "sent": 0,
+        "cacheHits": 8
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 5
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 5,
+      "isochroneHits": 3,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "唐人街购物中心",
+        "seconds": [
+          2939,
+          2328,
+          2945,
+          1700
+        ]
+      },
+      {
+        "name": "313羊庄·铁锅烀羊肉(民族园店)",
+        "seconds": [
+          3187,
+          2182,
+          3025,
+          1603
+        ]
+      },
+      {
+        "name": "伊穆清西北滩羊宴(亚运村店)",
+        "seconds": [
+          3200,
+          2184,
+          3013,
+          1607
+        ]
+      },
+      {
+        "name": "老北京百年卤煮(志新桥店)",
+        "seconds": [
+          2777,
+          1805,
+          3541,
+          1176
+        ]
+      },
+      {
+        "name": "后海北苑",
+        "seconds": [
+          3642,
+          2363,
+          3158,
+          2346
+        ]
+      },
+      {
+        "name": "清真刘记爆肚",
+        "seconds": [
+          3993,
+          2235,
+          3005,
+          2131
+        ]
+      }
+    ],
+    "midpoint": [
+      3275,
+      2294,
+      3516,
+      1694
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "beijing-family",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "国贸站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "望京站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "六里桥站",
+        "mode": "driving",
+        "limit": 100
+      },
+      {
+        "station": "北京南站",
+        "mode": "driving",
+        "limit": 100
+      }
+    ],
+    "durationMs": 1040,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 2
+      },
+      "/v3/place/around": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/direction/walking": {
+        "sent": 0,
+        "cacheHits": 17
+      },
+      "/v3/direction/driving": {
+        "sent": 0,
+        "cacheHits": 12
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 1,
+        "cacheHits": 15
+      },
+      "/v4/direction/bicycling": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 2
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 2,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 2,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "宝瑞门钉肉饼店(总店)",
+        "seconds": [
+          3078,
+          4171,
+          2165,
+          1522
+        ]
+      },
+      {
+        "name": "佰隆大厦",
+        "seconds": [
+          3370,
+          4315,
+          1600,
+          2002
+        ]
+      }
+    ],
+    "midpoint": [
+      2183,
+      4048,
+      1929,
+      1849
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "beijing-team",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "西二旗站",
+        "mode": "driving",
+        "limit": 100
+      },
+      {
+        "station": "望京站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "国贸站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "中关村站",
+        "mode": "bicycling",
+        "limit": 100
+      },
+      {
+        "station": "六里桥站",
+        "mode": "driving",
+        "limit": 100
+      },
+      {
+        "station": "宋家庄站",
+        "mode": "transit",
+        "limit": 100
+      },
+      {
+        "station": "西直门站",
+        "mode": "bicycling",
+        "limit": 100
+      },
+      {
+        "station": "北京南站",
+        "mode": "driving",
+        "limit": 100
+      }
+    ],
+    "durationMs": 1044,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/place/around": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/direction/walking": {
+        "sent": 0,
+        "cacheHits": 16
+      },
+      "/v3/direction/driving": {
+        "sent": 0,
+        "cacheHits": 18
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 0,
+        "cacheHits": 21
+      },
+      "/v4/direction/bicycling": {
+        "sent": 0,
+        "cacheHits": 14
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 3,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "新华百货CCmall(新街口店)",
+        "seconds": [
+          1811,
+          3440,
+          2665,
+          2024,
+          1322,
+          2842,
+          512,
+          1676
+        ]
+      },
+      {
+        "name": "护国新天地",
+        "seconds": [
+          2061,
+          3849,
+          2592,
+          2337,
+          1706,
+          2796,
+          618,
+          1878
+        ]
+      },
+      {
+        "name": "凯德MALL(西直门店)",
+        "seconds": [
+          1964,
+          3713,
+          2938,
+          1768,
+          1516,
+          2990,
+          131,
+          1791
+        ]
+      },
+      {
+        "name": "洪福亮酒家(南草厂街店)",
+        "seconds": [
+          2084,
+          4039,
+          2802,
+          2065,
+          1249,
+          2994,
+          346,
+          1615
+        ]
+      },
+      {
+        "name": "中海商务中心",
+        "seconds": [
+          2114,
+          3859,
+          2600,
+          2216,
+          1400,
+          2596,
+          497,
+          1534
+        ]
+      },
+      {
+        "name": "JKFUN商城",
+        "seconds": [
+          2026,
+          4322,
+          3120,
+          1723,
+          1304,
+          3324,
+          286,
+          1642
+        ]
+      }
+    ],
+    "midpoint": [
+      2025,
+      4020,
+      2807,
+      2396,
+      1701,
+      3011,
+      677,
+      2131
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "beijing-1",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "天宫院",
+        "mode": "transit",
+        "limit": 95
+      },
+      {
+        "station": "国贸",
+        "mode": "driving",
+        "limit": 74
+      },
+      {
+        "station": "六里桥",
+        "mode": "bicycling",
+        "limit": 81
+      },
+      {
+        "station": "宋家庄",
+        "mode": "transit",
+        "limit": 89
+      }
+    ],
+    "durationMs": 13782,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 4,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 2,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 14,
+        "cacheHits": 0
+      },
+      "/v3/direction/driving": {
+        "sent": 6,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 16,
+        "cacheHits": 0
+      },
+      "/v4/direction/bicycling": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 0,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "鸿坤广场购物中心",
+        "seconds": [
+          3199,
+          2087,
+          3477,
+          3104
+        ]
+      },
+      {
+        "name": "秋风渡老北京涮肉·羊蝎子·烧烤(西红门店)",
+        "seconds": [
+          4338,
+          2024,
+          3680,
+          3270
+        ]
+      },
+      {
+        "name": "TIANWU COFFEE",
+        "seconds": [
+          3415,
+          2178,
+          4037,
+          3265
+        ]
+      },
+      {
+        "name": "海拉尔蒙古包(南苑店)",
+        "seconds": [
+          4241,
+          1936,
+          3887,
+          3839
+        ]
+      },
+      {
+        "name": "壹拾叁餐厅",
+        "seconds": [
+          4235,
+          1825,
+          1687,
+          2071
+        ]
+      },
+      {
+        "name": "牛街马记清真熟食店(南苑大集店)",
+        "seconds": [
+          4308,
+          1872,
+          3659,
+          3171
+        ]
+      }
+    ],
+    "midpoint": [
+      4677,
+      1463,
+      3355,
+      3513
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "shanghai-1",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "陆家嘴",
+        "mode": "transit",
+        "limit": 71
+      },
+      {
+        "station": "龙阳路",
+        "mode": "bicycling",
+        "limit": 60
+      },
+      {
+        "station": "南京东路",
+        "mode": "driving",
+        "limit": 81
+      }
+    ],
+    "durationMs": 13302,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 2,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 15,
+        "cacheHits": 2
+      },
+      "/v3/direction/driving": {
+        "sent": 6,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "/v4/direction/bicycling": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 0,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "亚太盛汇A.P.PLAZA",
+        "seconds": [
+          1312,
+          892,
+          1371
+        ]
+      },
+      {
+        "name": "老谭东北菜(峨山路店)",
+        "seconds": [
+          1933,
+          974,
+          1133
+        ]
+      },
+      {
+        "name": "虎头囍越越泰料理·小酒馆(花木时光里店)",
+        "seconds": [
+          1995,
+          862,
+          1345
+        ]
+      },
+      {
+        "name": "黔香阁·味(花木店)",
+        "seconds": [
+          2311,
+          693,
+          1354
+        ]
+      },
+      {
+        "name": "平壤高丽馆(松林路)",
+        "seconds": [
+          1684,
+          1104,
+          1221
+        ]
+      },
+      {
+        "name": "米唐甘草海鲜火锅(松林路店)",
+        "seconds": [
+          1706,
+          1100,
+          1208
+        ]
+      }
+    ],
+    "midpoint": [
+      1755,
+      2302,
+      898
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "hangzhou-1",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "龙翔桥",
+        "mode": "driving",
+        "limit": 82
+      },
+      {
+        "station": "吴山广场",
+        "mode": "transit",
+        "limit": 62
+      },
+      {
+        "station": "火车东站",
+        "mode": "bicycling",
+        "limit": 86
+      },
+      {
+        "station": "文海南路",
+        "mode": "transit",
+        "limit": 94
+      }
+    ],
+    "durationMs": 13757,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 4,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 2,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 17,
+        "cacheHits": 0
+      },
+      "/v3/direction/driving": {
+        "sent": 6,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 16,
+        "cacheHits": 0
+      },
+      "/v4/direction/bicycling": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 5,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 0,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "江南荟商业中心(火车东站东广场店)",
+        "seconds": [
+          1663,
+          2924,
+          372,
+          2164
+        ]
+      },
+      {
+        "name": "杭州东站万象汇",
+        "seconds": [
+          1652,
+          3008,
+          497,
+          2407
+        ]
+      },
+      {
+        "name": "赵彡野长安食集",
+        "seconds": [
+          1800,
+          3199,
+          1728,
+          3539
+        ]
+      },
+      {
+        "name": "盈二家宴中心(盈二佳苑店)",
+        "seconds": [
+          1829,
+          3418,
+          2382,
+          4265
+        ]
+      },
+      {
+        "name": "青小满·搞一口夜宵(钱江世纪城分摊)",
+        "seconds": [
+          1948,
+          3550,
+          2159,
+          3453
+        ]
+      }
+    ],
+    "midpoint": [
+      1526,
+      3013,
+      783,
+      3186
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "chengdu-1",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "春熙路",
+        "mode": "driving",
+        "limit": 79
+      },
+      {
+        "station": "理工大学",
+        "mode": "bicycling",
+        "limit": 95
+      },
+      {
+        "station": "龙泉驿",
+        "mode": "transit",
+        "limit": 93
+      }
+    ],
+    "durationMs": 10780,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 2,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 14,
+        "cacheHits": 0
+      },
+      "/v3/direction/driving": {
+        "sent": 6,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "/v4/direction/bicycling": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 0,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "凯德广场(魅力城店)",
+        "seconds": [
+          1440,
+          1832,
+          2689
+        ]
+      },
+      {
+        "name": "蜀瑞茶楼",
+        "seconds": [
+          1414,
+          2132,
+          2634
+        ]
+      },
+      {
+        "name": "茶麻古道大茶楼",
+        "seconds": [
+          1369,
+          2208,
+          2943
+        ]
+      },
+      {
+        "name": "领峰商业",
+        "seconds": [
+          1325,
+          1734,
+          3847
+        ]
+      },
+      {
+        "name": "刘一碗·厨忆(雄飞生活广场店)",
+        "seconds": [
+          1920,
+          2594,
+          4704
+        ]
+      },
+      {
+        "name": "阮家老房子",
+        "seconds": [
+          1898,
+          2815,
+          5571
+        ]
+      }
+    ],
+    "midpoint": [
+      1214,
+      1724,
+      3739
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  },
+  {
+    "id": "shenzhen-1",
+    "dateTime": "2026-12-15T18:30:00+08:00",
+    "members": [
+      {
+        "station": "大运",
+        "mode": "transit",
+        "limit": 74
+      },
+      {
+        "station": "车公庙",
+        "mode": "driving",
+        "limit": 98
+      },
+      {
+        "station": "福田口岸",
+        "mode": "bicycling",
+        "limit": 74
+      },
+      {
+        "station": "水贝",
+        "mode": "driving",
+        "limit": 91
+      }
+    ],
+    "durationMs": 12759,
+    "status": "completed",
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 4,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 2,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 1,
+        "cacheHits": 0
+      },
+      "/v3/direction/walking": {
+        "sent": 17,
+        "cacheHits": 4
+      },
+      "/v3/direction/driving": {
+        "sent": 12,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "/v4/direction/bicycling": {
+        "sent": 8,
+        "cacheHits": 0
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "checked": 6,
+    "feasible": 6,
+    "qianyu": {
+      "profileHits": 0,
+      "isochroneHits": 0,
+      "personalMapHits": 0,
+      "creditsConsumed": 0
+    },
+    "ranked": [
+      {
+        "name": "潮悦牛肉火锅城(水贝店)",
+        "seconds": [
+          2804,
+          1633,
+          3126,
+          367
+        ]
+      },
+      {
+        "name": "IBC MALL",
+        "seconds": [
+          2577,
+          1871,
+          3179,
+          78
+        ]
+      },
+      {
+        "name": "一碗云吞",
+        "seconds": [
+          2832,
+          1729,
+          3205,
+          352
+        ]
+      },
+      {
+        "name": "ror coffee roasters",
+        "seconds": [
+          2700,
+          1732,
+          3219,
+          92
+        ]
+      },
+      {
+        "name": "三胖子下饭菜(罗岗店)",
+        "seconds": [
+          2873,
+          2210,
+          3919,
+          770
+        ]
+      },
+      {
+        "name": "聚宝商业中心",
+        "seconds": [
+          3823,
+          1750,
+          3824,
+          1113
+        ]
+      }
+    ],
+    "midpoint": [
+      2641,
+      1707,
+      2996,
+      277
+    ],
+    "timeComparable": true,
+    "vibrancyWeight": 0
+  }
+]

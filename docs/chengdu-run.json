@@ -1,0 +1,548 @@
+{
+  "stations": [
+    "龙泉驿站",
+    "犀浦站",
+    "春熙路站"
+  ],
+  "first": {
+    "finishedAt": "2026-12-14T10:43:58.010Z",
+    "departure": "2026-12-15T18:30:00+08:00",
+    "original": "尚东茶楼",
+    "modes": [
+      "transit",
+      "driving",
+      "bicycling"
+    ],
+    "limitsMinutes": [
+      79,
+      79,
+      62
+    ],
+    "checked": 7,
+    "feasible": 6,
+    "lbsCalls": 19,
+    "credits": 0,
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 2
+      },
+      "/v3/place/around": {
+        "sent": 3,
+        "cacheHits": 0
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/direction/walking": {
+        "sent": 7,
+        "cacheHits": 0
+      },
+      "/v3/direction/driving": {
+        "sent": 4,
+        "cacheHits": 3
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 4,
+        "cacheHits": 5
+      },
+      "/v4/direction/bicycling": {
+        "sent": 4,
+        "cacheHits": 5
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "excluded": [
+      {
+        "name": "清河居茶园(青和苑一区南区店)",
+        "status": "infeasible"
+      }
+    ],
+    "ranked": [
+      {
+        "name": "望芸阁茶府(华润·幸福里店)",
+        "seconds": [
+          2865,
+          3466,
+          1804
+        ],
+        "lastWalkSeconds": [
+          154,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尚东茶楼",
+        "seconds": [
+          3568,
+          2900,
+          1072
+        ],
+        "lastWalkSeconds": [
+          612,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "聚福茶坊(菱窠路店)",
+        "seconds": [
+          2963,
+          3519,
+          1808
+        ],
+        "lastWalkSeconds": [
+          372,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "锦江区茗园茶楼(华润·凯旋天地店)",
+        "seconds": [
+          3409,
+          3634,
+          1942
+        ],
+        "lastWalkSeconds": [
+          1111,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "文创安逸茶府(万科天荟店)",
+        "seconds": [
+          3870,
+          3052,
+          1297
+        ],
+        "lastWalkSeconds": [
+          674,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东福茶楼(蓝光店)",
+        "seconds": [
+          4170,
+          2947,
+          1342
+        ],
+        "lastWalkSeconds": [
+          1034,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "recording": {
+    "finishedAt": "2026-12-14T10:56:27.503Z",
+    "departure": "2026-12-15T18:30:00+08:00",
+    "original": "尚东茶楼",
+    "modes": [
+      "transit",
+      "driving",
+      "bicycling"
+    ],
+    "limitsMinutes": [
+      79,
+      79,
+      62
+    ],
+    "checked": 7,
+    "feasible": 6,
+    "lbsCalls": 0,
+    "credits": 0,
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 2
+      },
+      "/v3/place/around": {
+        "sent": 0,
+        "cacheHits": 3
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/direction/walking": {
+        "sent": 0,
+        "cacheHits": 7
+      },
+      "/v3/direction/driving": {
+        "sent": 0,
+        "cacheHits": 7
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 0,
+        "cacheHits": 9
+      },
+      "/v4/direction/bicycling": {
+        "sent": 0,
+        "cacheHits": 9
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "excluded": [
+      {
+        "name": "清河居茶园(青和苑一区南区店)",
+        "status": "infeasible"
+      }
+    ],
+    "ranked": [
+      {
+        "name": "望芸阁茶府(华润·幸福里店)",
+        "seconds": [
+          2865,
+          3466,
+          1804
+        ],
+        "lastWalkSeconds": [
+          154,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尚东茶楼",
+        "seconds": [
+          3568,
+          2900,
+          1072
+        ],
+        "lastWalkSeconds": [
+          612,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "聚福茶坊(菱窠路店)",
+        "seconds": [
+          2963,
+          3519,
+          1808
+        ],
+        "lastWalkSeconds": [
+          372,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "锦江区茗园茶楼(华润·凯旋天地店)",
+        "seconds": [
+          3409,
+          3634,
+          1942
+        ],
+        "lastWalkSeconds": [
+          1111,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "文创安逸茶府(万科天荟店)",
+        "seconds": [
+          3870,
+          3052,
+          1297
+        ],
+        "lastWalkSeconds": [
+          674,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "东福茶楼(蓝光店)",
+        "seconds": [
+          4170,
+          2947,
+          1342
+        ],
+        "lastWalkSeconds": [
+          1034,
+          null,
+          null
+        ],
+        "transfers": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "changed": {
+    "finishedAt": "2026-12-14T10:57:08.844Z",
+    "departure": "2026-12-15T18:30:00+08:00",
+    "original": "尚东茶楼",
+    "modes": [
+      "transit",
+      "transit",
+      "bicycling"
+    ],
+    "limitsMinutes": [
+      79,
+      79,
+      62
+    ],
+    "checked": 7,
+    "feasible": 5,
+    "lbsCalls": 26,
+    "credits": 0,
+    "interfaces": {
+      "/v3/geocode/regeo": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/distance": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/place/around": {
+        "sent": 2,
+        "cacheHits": 1
+      },
+      "/v3/weather/weatherInfo": {
+        "sent": 0,
+        "cacheHits": 1
+      },
+      "/v3/direction/walking": {
+        "sent": 5,
+        "cacheHits": 2
+      },
+      "/v3/direction/driving": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "/v3/direction/transit/integrated": {
+        "sent": 15,
+        "cacheHits": 3
+      },
+      "/v4/direction/bicycling": {
+        "sent": 6,
+        "cacheHits": 3
+      },
+      "amap-mcp": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/profile": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/isochrone": {
+        "sent": 0,
+        "cacheHits": 0
+      },
+      "qianyu/personal-map": {
+        "sent": 0,
+        "cacheHits": 0
+      }
+    },
+    "excluded": [
+      {
+        "name": "涧山茶府",
+        "status": "infeasible"
+      },
+      {
+        "name": "和悦轩茶府(首创光和城二期店)",
+        "status": "infeasible"
+      }
+    ],
+    "ranked": [
+      {
+        "name": "天天茶坊·棋牌室(太古里店)",
+        "seconds": [
+          3241,
+          3199,
+          340
+        ],
+        "lastWalkSeconds": [
+          524,
+          524,
+          null
+        ],
+        "transfers": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "山中老茶馆(群艺大厦店)",
+        "seconds": [
+          3591,
+          3549,
+          116
+        ],
+        "lastWalkSeconds": [
+          874,
+          874,
+          null
+        ],
+        "transfers": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "尚东茶楼",
+        "seconds": [
+          3568,
+          4426,
+          1072
+        ],
+        "lastWalkSeconds": [
+          612,
+          612,
+          null
+        ],
+        "transfers": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "拾年茶楼",
+        "seconds": [
+          4474,
+          4506,
+          1774
+        ],
+        "lastWalkSeconds": [
+          296,
+          296,
+          null
+        ],
+        "transfers": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "文创安逸茶府(万科天荟店)",
+        "seconds": [
+          3870,
+          4728,
+          1297
+        ],
+        "lastWalkSeconds": [
+          674,
+          674,
+          null
+        ],
+        "transfers": [
+          1,
+          1,
+          0
+        ]
+      }
+    ]
+  }
+}

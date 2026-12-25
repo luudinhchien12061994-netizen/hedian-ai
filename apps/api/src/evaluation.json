@@ -1,0 +1,1489 @@
+{
+  "version": 1,
+  "method": "五城各取高德公开地铁站 POI 列表前八站，各组无放回抽取。固定种子、三种交通方式、个人上限 60–100 分。正式合聚房间及任务使用约 500 米网格锚点、默认候选与天气策略；最短总时取全部已核验可行候选。中点为同批网格坐标的算术平均，公交按预约时间，驾车与骑行按查询时提供的路线；正数节省表示合点用时更少。缺测保留，仅对完整配对统计。相对最短总时的三项分钟数均为各组差值之和。调用计数为各组本次实际发出的高德请求，含失败，不含五次站点列表准备请求。",
+  "seed": 20261208,
+  "appointment": "2026-12-09T18:30:00+08:00",
+  "generatedAt": "2026-12-07T17:25:47.736Z",
+  "groups": [
+    {
+      "id": "beijing-1",
+      "city": "北京市",
+      "members": [
+        {
+          "station": "天宫院",
+          "coord": {
+            "lon": 116.319932,
+            "lat": 39.670342,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 95
+        },
+        {
+          "station": "国贸",
+          "coord": {
+            "lon": 116.461841,
+            "lat": 39.909104,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 74
+        },
+        {
+          "station": "六里桥",
+          "coord": {
+            "lon": 116.302808,
+            "lat": 39.880239,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 81
+        },
+        {
+          "station": "宋家庄",
+          "coord": {
+            "lon": 116.428368,
+            "lat": 39.845849,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 89
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 3,
+      "observedAt": "2026-12-07T17:20:07.695Z",
+      "top1": {
+        "name": "壹拾叁餐厅",
+        "coord": {
+          "lon": 116.338631,
+          "lat": 39.847118,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:01.663Z",
+        "maxMinutes": 71.4,
+        "spreadMinutes": 61.116666666666674,
+        "totalMinutes": 180.18333333333334,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "壹拾叁餐厅",
+        "coord": {
+          "lon": 116.338631,
+          "lat": 39.847118,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:01.663Z",
+        "maxMinutes": 71.4,
+        "spreadMinutes": 61.116666666666674,
+        "totalMinutes": 180.18333333333334,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 116.37745434001121,
+          "lat": 39.826125,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:06.222Z",
+        "maxMinutes": 82.76666666666667,
+        "spreadMinutes": 64.91666666666666,
+        "totalMinutes": 206.33333333333331,
+        "overLimit": 1
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 16,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/weather/weatherInfo": 1,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 3,
+        "midpoint /v3/direction/transit/integrated": 2,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "beijing-2",
+      "city": "北京市",
+      "members": [
+        {
+          "station": "西直门",
+          "coord": {
+            "lon": 116.355426,
+            "lat": 39.940474,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 100
+        },
+        {
+          "station": "草桥",
+          "coord": {
+            "lon": 116.351387,
+            "lat": 39.845869,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 87
+        },
+        {
+          "station": "六里桥",
+          "coord": {
+            "lon": 116.302808,
+            "lat": 39.880239,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 87
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:20:31.768Z",
+      "top1": {
+        "name": "顾己咖啡",
+        "coord": {
+          "lon": 116.344712,
+          "lat": 39.896323,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:27.788Z",
+        "maxMinutes": 36.5,
+        "spreadMinutes": 21.916666666666664,
+        "totalMinutes": 74.35,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "全聚德(西客站店)",
+        "coord": {
+          "lon": 116.324944,
+          "lat": 39.892877,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:22.056Z",
+        "maxMinutes": 40.166666666666664,
+        "spreadMinutes": 24.633333333333333,
+        "totalMinutes": 73.06666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 116.33495308627066,
+          "lat": 39.888749999999995,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:30.875Z",
+        "maxMinutes": 39.5,
+        "spreadMinutes": 22.716666666666665,
+        "totalMinutes": 76.6,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 17,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "beijing-3",
+      "city": "北京市",
+      "members": [
+        {
+          "station": "北京南站",
+          "coord": {
+            "lon": 116.379008,
+            "lat": 39.865012,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 67
+        },
+        {
+          "station": "西直门",
+          "coord": {
+            "lon": 116.355426,
+            "lat": 39.940474,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 76
+        },
+        {
+          "station": "天宫院",
+          "coord": {
+            "lon": 116.319932,
+            "lat": 39.670342,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 94
+        },
+        {
+          "station": "六里桥",
+          "coord": {
+            "lon": 116.302808,
+            "lat": 39.880239,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 90
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:20:53.988Z",
+      "top1": {
+        "name": "小旭久久鸭经典过桥米线",
+        "coord": {
+          "lon": 116.324085,
+          "lat": 39.875816,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:42.049Z",
+        "maxMinutes": 43.1,
+        "spreadMinutes": 26.6,
+        "totalMinutes": 128.66666666666666,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "玉林红焖羊肉",
+        "coord": {
+          "lon": 116.359745,
+          "lat": 39.86693,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:47.156Z",
+        "maxMinutes": 45.233333333333334,
+        "spreadMinutes": 35.41666666666667,
+        "totalMinutes": 115.06666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 116.33834977170464,
+          "lat": 39.838499999999996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:52.347Z",
+        "maxMinutes": 60.36666666666667,
+        "spreadMinutes": 47.333333333333336,
+        "totalMinutes": 151.46666666666667,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 12,
+        "engine /v3/direction/walking": 6,
+        "midpoint /v3/direction/driving": 2,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/transit/integrated": 1
+      }
+    },
+    {
+      "id": "shanghai-1",
+      "city": "上海市",
+      "members": [
+        {
+          "station": "陆家嘴",
+          "coord": {
+            "lon": 121.502129,
+            "lat": 31.238259,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 71
+        },
+        {
+          "station": "龙阳路",
+          "coord": {
+            "lon": 121.557634,
+            "lat": 31.203575,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 60
+        },
+        {
+          "station": "南京东路",
+          "coord": {
+            "lon": 121.484628,
+            "lat": 31.238101,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 81
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:21:18.870Z",
+      "top1": {
+        "name": "平壤高丽馆(松林路)",
+        "coord": {
+          "lon": 121.535266,
+          "lat": 31.226238,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:08.735Z",
+        "maxMinutes": 33.53333333333333,
+        "spreadMinutes": 18.9,
+        "totalMinutes": 77.58333333333333,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "华润时代广场",
+        "coord": {
+          "lon": 121.517528,
+          "lat": 31.22703,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:20:59.494Z",
+        "maxMinutes": 34.45,
+        "spreadMinutes": 21.650000000000002,
+        "totalMinutes": 68.65,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 121.51442909800392,
+          "lat": 31.226249999999997,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:17.872Z",
+        "maxMinutes": 39.583333333333336,
+        "spreadMinutes": 29.283333333333335,
+        "totalMinutes": 69.15,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/weather/weatherInfo": 1,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 18,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "shanghai-2",
+      "city": "上海市",
+      "members": [
+        {
+          "station": "龙阳路",
+          "coord": {
+            "lon": 121.557634,
+            "lat": 31.203575,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 91
+        },
+        {
+          "station": "上海火车站",
+          "coord": {
+            "lon": 121.457939,
+            "lat": 31.249632,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 65
+        },
+        {
+          "station": "徐家汇",
+          "coord": {
+            "lon": 121.436603,
+            "lat": 31.195514,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 64
+        },
+        {
+          "station": "虹桥火车站",
+          "coord": {
+            "lon": 121.31891,
+            "lat": 31.193987,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 84
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:21:46.528Z",
+      "top1": {
+        "name": "Brut Eatery悦璞食堂(愚园路店)",
+        "coord": {
+          "lon": 121.435918,
+          "lat": 31.220996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:32.830Z",
+        "maxMinutes": 42.88333333333333,
+        "spreadMinutes": 29.95,
+        "totalMinutes": 111.10000000000001,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "Brut Eatery悦璞食堂(愚园路店)",
+        "coord": {
+          "lon": 121.435918,
+          "lat": 31.220996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:32.830Z",
+        "maxMinutes": 42.88333333333333,
+        "spreadMinutes": 29.95,
+        "totalMinutes": 111.10000000000001,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 121.44250863858713,
+          "lat": 31.210874999999998,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:45.091Z",
+        "maxMinutes": 52.21666666666667,
+        "spreadMinutes": 44.21666666666667,
+        "totalMinutes": 124,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 16,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 15,
+        "midpoint /v3/direction/transit/integrated": 2,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/driving": 1
+      }
+    },
+    {
+      "id": "shanghai-3",
+      "city": "上海市",
+      "members": [
+        {
+          "station": "上海火车站",
+          "coord": {
+            "lon": 121.457939,
+            "lat": 31.249632,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 88
+        },
+        {
+          "station": "南京东路",
+          "coord": {
+            "lon": 121.484628,
+            "lat": 31.238101,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 100
+        },
+        {
+          "station": "人民广场",
+          "coord": {
+            "lon": 121.475108,
+            "lat": 31.232687,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 82
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 5,
+      "observedAt": "2026-12-07T17:22:12.146Z",
+      "top1": {
+        "name": "上海静安大悦城南座",
+        "coord": {
+          "lon": 121.472164,
+          "lat": 31.242964,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:51.654Z",
+        "maxMinutes": 10.75,
+        "spreadMinutes": 3.716666666666667,
+        "totalMinutes": 26.916666666666664,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "上海静安大悦城南座",
+        "coord": {
+          "lon": 121.472164,
+          "lat": 31.242964,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:21:51.654Z",
+        "maxMinutes": 10.75,
+        "spreadMinutes": 3.716666666666667,
+        "totalMinutes": 26.916666666666664,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 121.47214476850623,
+          "lat": 31.239749999999997,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:11.012Z",
+        "maxMinutes": 13.95,
+        "spreadMinutes": 7.933333333333333,
+        "totalMinutes": 29.966666666666665,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 20,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/transit/integrated": 1
+      }
+    },
+    {
+      "id": "hangzhou-1",
+      "city": "杭州市",
+      "members": [
+        {
+          "station": "龙翔桥",
+          "coord": {
+            "lon": 120.164052,
+            "lat": 30.254642,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 82
+        },
+        {
+          "station": "吴山广场",
+          "coord": {
+            "lon": 120.163854,
+            "lat": 30.23985,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 62
+        },
+        {
+          "station": "火车东站",
+          "coord": {
+            "lon": 120.213229,
+            "lat": 30.291459,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 86
+        },
+        {
+          "station": "文海南路",
+          "coord": {
+            "lon": 120.375052,
+            "lat": 30.310983,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 94
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:22:35.524Z",
+      "top1": {
+        "name": "耀厦集团食堂",
+        "coord": {
+          "lon": 120.262177,
+          "lat": 30.293448,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:31.521Z",
+        "maxMinutes": 50.45,
+        "spreadMinutes": 30.96666666666667,
+        "totalMinutes": 150.2833333333333,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "耀厦集团食堂",
+        "coord": {
+          "lon": 120.262177,
+          "lat": 30.293448,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:31.521Z",
+        "maxMinutes": 50.45,
+        "spreadMinutes": 30.96666666666667,
+        "totalMinutes": 150.2833333333333,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 120.22777621496874,
+          "lat": 30.273749999999996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:34.146Z",
+        "maxMinutes": 66.58333333333333,
+        "spreadMinutes": 45.39999999999999,
+        "totalMinutes": 171.21666666666664,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 16,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/weather/weatherInfo": 1,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 6,
+        "midpoint /v3/direction/transit/integrated": 2,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "hangzhou-2",
+      "city": "杭州市",
+      "members": [
+        {
+          "station": "龙翔桥",
+          "coord": {
+            "lon": 120.164052,
+            "lat": 30.254642,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 77
+        },
+        {
+          "station": "凤起路",
+          "coord": {
+            "lon": 120.162887,
+            "lat": 30.263779,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 95
+        },
+        {
+          "station": "文海南路",
+          "coord": {
+            "lon": 120.375052,
+            "lat": 30.310983,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 67
+        },
+        {
+          "station": "城站",
+          "coord": {
+            "lon": 120.180768,
+            "lat": 30.244717,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 96
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 5,
+      "observedAt": "2026-12-07T17:22:56.596Z",
+      "top1": {
+        "name": "耀厦集团食堂",
+        "coord": {
+          "lon": 120.262177,
+          "lat": 30.293448,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:52.911Z",
+        "maxMinutes": 50.43333333333333,
+        "spreadMinutes": 33.383333333333326,
+        "totalMinutes": 148.6,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "耀厦集团食堂",
+        "coord": {
+          "lon": 120.262177,
+          "lat": 30.293448,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:52.911Z",
+        "maxMinutes": 50.43333333333333,
+        "spreadMinutes": 33.383333333333326,
+        "totalMinutes": 148.6,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 120.22095702359559,
+          "lat": 30.26925,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:22:54.921Z",
+        "maxMinutes": 61.81666666666667,
+        "spreadMinutes": 43.95,
+        "totalMinutes": 159.9,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/direction/transit/integrated": 16,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 2,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v3/direction/transit/integrated": 2
+      }
+    },
+    {
+      "id": "hangzhou-3",
+      "city": "杭州市",
+      "members": [
+        {
+          "station": "凤起路",
+          "coord": {
+            "lon": 120.162887,
+            "lat": 30.263779,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 83
+        },
+        {
+          "station": "龙翔桥",
+          "coord": {
+            "lon": 120.164052,
+            "lat": 30.254642,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 100
+        },
+        {
+          "station": "定安路",
+          "coord": {
+            "lon": 120.167751,
+            "lat": 30.245954,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 62
+        },
+        {
+          "station": "城站",
+          "coord": {
+            "lon": 120.180768,
+            "lat": 30.244717,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 88
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:23:26.670Z",
+      "top1": {
+        "name": "湖滨银泰2期C1区",
+        "coord": {
+          "lon": 120.163025,
+          "lat": 30.255025,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:09.859Z",
+        "maxMinutes": 17.616666666666667,
+        "spreadMinutes": 15.100000000000001,
+        "totalMinutes": 42.11666666666666,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "湖滨银泰2期C1区",
+        "coord": {
+          "lon": 120.163025,
+          "lat": 30.255025,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:09.859Z",
+        "maxMinutes": 17.616666666666667,
+        "spreadMinutes": 15.100000000000001,
+        "totalMinutes": 42.11666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 120.16908676929285,
+          "lat": 30.253499999999995,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:25.258Z",
+        "maxMinutes": 23.233333333333334,
+        "spreadMinutes": 18.366666666666667,
+        "totalMinutes": 42.083333333333336,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 12,
+        "engine /v3/direction/walking": 22,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/driving": 2
+      }
+    },
+    {
+      "id": "chengdu-1",
+      "city": "成都市",
+      "members": [
+        {
+          "station": "春熙路",
+          "coord": {
+            "lon": 104.080019,
+            "lat": 30.653389,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 79
+        },
+        {
+          "station": "理工大学",
+          "coord": {
+            "lon": 104.1379,
+            "lat": 30.673375,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 95
+        },
+        {
+          "station": "龙泉驿",
+          "coord": {
+            "lon": 104.267966,
+            "lat": 30.560111,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 93
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:23:45.627Z",
+      "top1": {
+        "name": "唯壹茶楼(万科·金色城市一期店)",
+        "coord": {
+          "lon": 104.17177,
+          "lat": 30.592639,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:34.445Z",
+        "maxMinutes": 46.233333333333334,
+        "spreadMinutes": 29.233333333333334,
+        "totalMinutes": 106.66666666666666,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "唯壹茶楼(万科·金色城市一期店)",
+        "coord": {
+          "lon": 104.17177,
+          "lat": 30.592639,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:34.445Z",
+        "maxMinutes": 46.233333333333334,
+        "spreadMinutes": 29.233333333333334,
+        "totalMinutes": 106.66666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 104.16109565542074,
+          "lat": 30.629249999999995,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:44.713Z",
+        "maxMinutes": 61.63333333333333,
+        "spreadMinutes": 50.68333333333334,
+        "totalMinutes": 125.73333333333332,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/weather/weatherInfo": 1,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 6,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "chengdu-2",
+      "city": "成都市",
+      "members": [
+        {
+          "station": "龙泉驿",
+          "coord": {
+            "lon": 104.267966,
+            "lat": 30.560111,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 79
+        },
+        {
+          "station": "犀浦",
+          "coord": {
+            "lon": 103.969815,
+            "lat": 30.757706,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 79
+        },
+        {
+          "station": "春熙路",
+          "coord": {
+            "lon": 104.080019,
+            "lat": 30.653389,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 62
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 5,
+      "observedAt": "2026-12-07T17:24:08.135Z",
+      "top1": {
+        "name": "望芸阁茶府(华润·幸福里店)",
+        "coord": {
+          "lon": 104.117554,
+          "lat": 30.609888,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:04.682Z",
+        "maxMinutes": 49.46666666666667,
+        "spreadMinutes": 22.650000000000002,
+        "totalMinutes": 113.15,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "尚东茶楼",
+        "coord": {
+          "lon": 104.11815,
+          "lat": 30.657697,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:23:57.530Z",
+        "maxMinutes": 60.7,
+        "spreadMinutes": 42.800000000000004,
+        "totalMinutes": 108.81666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 104.1063535133364,
+          "lat": 30.657749999999997,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:07.277Z",
+        "maxMinutes": 68.53333333333333,
+        "spreadMinutes": 53.949999999999996,
+        "totalMinutes": 114.58333333333333,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 14,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "chengdu-3",
+      "city": "成都市",
+      "members": [
+        {
+          "station": "理工大学",
+          "coord": {
+            "lon": 104.1379,
+            "lat": 30.673375,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 72
+        },
+        {
+          "station": "犀浦",
+          "coord": {
+            "lon": 103.969815,
+            "lat": 30.757706,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 70
+        },
+        {
+          "station": "龙泉驿",
+          "coord": {
+            "lon": 104.267966,
+            "lat": 30.560111,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 99
+        },
+        {
+          "station": "成都东客站",
+          "coord": {
+            "lon": 104.140357,
+            "lat": 30.62933,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 83
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:24:33.452Z",
+      "top1": {
+        "name": "丁一鸣花雕醉鸡(川师狮子山店)",
+        "coord": {
+          "lon": 104.122716,
+          "lat": 30.613931,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:21.242Z",
+        "maxMinutes": 64.41666666666667,
+        "spreadMinutes": 56.233333333333334,
+        "totalMinutes": 139.78333333333336,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "嘉得利酒店餐厅(西广场商业中心店)",
+        "coord": {
+          "lon": 104.137373,
+          "lat": 30.6286,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:26.891Z",
+        "maxMinutes": 64.73333333333333,
+        "spreadMinutes": 62.53333333333333,
+        "totalMinutes": 129.16666666666666,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 104.12871561495858,
+          "lat": 30.656249999999996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:31.957Z",
+        "maxMinutes": 80.48333333333333,
+        "spreadMinutes": 68.48333333333333,
+        "totalMinutes": 153.31666666666666,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 12,
+        "engine /v3/direction/walking": 12,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v3/direction/driving": 2,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "shenzhen-1",
+      "city": "深圳市",
+      "members": [
+        {
+          "station": "大运",
+          "coord": {
+            "lon": 114.228163,
+            "lat": 22.68572,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 74
+        },
+        {
+          "station": "车公庙",
+          "coord": {
+            "lon": 114.02583,
+            "lat": 22.536247,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 98
+        },
+        {
+          "station": "福田口岸",
+          "coord": {
+            "lon": 114.067731,
+            "lat": 22.515176,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 74
+        },
+        {
+          "station": "水贝",
+          "coord": {
+            "lon": 114.124974,
+            "lat": 22.573988,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 91
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:25:00.002Z",
+      "top1": {
+        "name": "洪湖鱼米乡(京南路店)",
+        "coord": {
+          "lon": 114.124374,
+          "lat": 22.600898,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:49.280Z",
+        "maxMinutes": 39.766666666666666,
+        "spreadMinutes": 21.28333333333333,
+        "totalMinutes": 113.83333333333334,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "IBC MALL",
+        "coord": {
+          "lon": 114.12475,
+          "lat": 22.575021,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:39.097Z",
+        "maxMinutes": 49.2,
+        "spreadMinutes": 47.7,
+        "totalMinutes": 97.21666666666667,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 114.11292591634543,
+          "lat": 22.57875,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:24:58.459Z",
+        "maxMinutes": 30.283333333333335,
+        "spreadMinutes": 10.666666666666668,
+        "totalMinutes": 100.65,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/weather/weatherInfo": 1,
+        "engine /v3/direction/driving": 12,
+        "engine /v3/direction/walking": 14,
+        "midpoint /v3/direction/driving": 2,
+        "midpoint /v3/direction/transit/integrated": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "shenzhen-2",
+      "city": "深圳市",
+      "members": [
+        {
+          "station": "布吉",
+          "coord": {
+            "lon": 114.121159,
+            "lat": 22.60233,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 60
+        },
+        {
+          "station": "华强北",
+          "coord": {
+            "lon": 114.085413,
+            "lat": 22.544441,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 81
+        },
+        {
+          "station": "福田口岸",
+          "coord": {
+            "lon": 114.067731,
+            "lat": 22.515176,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 90
+        },
+        {
+          "station": "车公庙",
+          "coord": {
+            "lon": 114.02583,
+            "lat": 22.536247,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 86
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 5,
+      "observedAt": "2026-12-07T17:25:29.527Z",
+      "top1": {
+        "name": "labo espresso(恒裕商务大厦店)",
+        "coord": {
+          "lon": 114.097082,
+          "lat": 22.561232,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:23.600Z",
+        "maxMinutes": 34.63333333333333,
+        "spreadMinutes": 24.116666666666667,
+        "totalMinutes": 107.08333333333333,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "labo espresso(恒裕商务大厦店)",
+        "coord": {
+          "lon": 114.097082,
+          "lat": 22.561232,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:23.600Z",
+        "maxMinutes": 34.63333333333333,
+        "spreadMinutes": 24.116666666666667,
+        "totalMinutes": 107.08333333333333,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 114.07523563643711,
+          "lat": 22.549499999999995,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:27.729Z",
+        "maxMinutes": 43.233333333333334,
+        "spreadMinutes": 33.16666666666667,
+        "totalMinutes": 119.93333333333334,
+        "overLimit": 0
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v3/direction/transit/integrated": 16,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 18,
+        "midpoint /v3/direction/transit/integrated": 2,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1
+      }
+    },
+    {
+      "id": "shenzhen-3",
+      "city": "深圳市",
+      "members": [
+        {
+          "station": "固戍",
+          "coord": {
+            "lon": 113.846792,
+            "lat": 22.601363,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 91
+        },
+        {
+          "station": "水贝",
+          "coord": {
+            "lon": 114.124974,
+            "lat": 22.573988,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 73
+        },
+        {
+          "station": "布吉",
+          "coord": {
+            "lon": 114.121159,
+            "lat": 22.60233,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 80
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "checked": 6,
+      "feasible": 6,
+      "observedAt": "2026-12-07T17:25:47.736Z",
+      "top1": {
+        "name": "象佑咖啡SHINING U(深圳新一代产业园店)",
+        "coord": {
+          "lon": 114.061011,
+          "lat": 22.573229,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:40.482Z",
+        "maxMinutes": 42.916666666666664,
+        "spreadMinutes": 6.816666666666663,
+        "totalMinutes": 119.6,
+        "overLimit": 0
+      },
+      "minTotal": {
+        "name": "星巴克(深圳新一代店)",
+        "coord": {
+          "lon": 114.061275,
+          "lat": 22.572825,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:42.470Z",
+        "maxMinutes": 43.4,
+        "spreadMinutes": 7.816666666666663,
+        "totalMinutes": 119.18333333333334,
+        "overLimit": 0
+      },
+      "midpoint": {
+        "name": "直线几何中点",
+        "coord": {
+          "lon": 114.03179726878706,
+          "lat": 22.592249999999996,
+          "crs": "GCJ-02"
+        },
+        "observedAt": "2026-12-07T17:25:46.567Z",
+        "maxMinutes": 73.76666666666667,
+        "spreadMinutes": 39.4,
+        "totalMinutes": 175.98333333333332,
+        "overLimit": 1
+      },
+      "calls": {
+        "engine /v3/distance": 2,
+        "engine /v4/direction/bicycling": 8,
+        "engine /v3/direction/transit/integrated": 8,
+        "engine /v3/place/around": 3,
+        "engine /v3/direction/driving": 6,
+        "engine /v3/direction/walking": 6,
+        "midpoint /v3/direction/driving": 1,
+        "midpoint /v4/direction/bicycling": 1,
+        "midpoint /v3/direction/transit/integrated": 1
+      }
+    }
+  ],
+  "qianyuCredits": 0,
+  "amapCalls": 707,
+  "summary": {
+    "midpointPairs": 15,
+    "better": 14,
+    "tied": 0,
+    "worse": 1,
+    "meanMaxSaving": 10.923333333333334,
+    "medianMaxSaving": 11.36666666666666,
+    "minTotalPairs": 15,
+    "extraTotalMinutes": 55.800000000000026,
+    "maxSavingMinutes": 28.183333333333337,
+    "spreadSavingMinutes": 68.15,
+    "overLimit": {
+      "top1": 0,
+      "minTotal": 0,
+      "midpoint": 2,
+      "pairedMembers": 54
+    }
+  }
+}

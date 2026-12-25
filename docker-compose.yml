@@ -1,0 +1,9 @@
+services:
+  hedian:
+    build: .
+    env_file: .env
+    ports: ["${PORT:-3001}:${PORT:-3001}"]
+    volumes: ["hedian_data:/data"]
+    restart: unless-stopped
+volumes:
+  hedian_data:

@@ -1,0 +1,54 @@
+services:
+  hedian:
+    build:
+      context: .
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      HEDIAN_DB: /data/hedian.db
+      AUTO_WARMUP_PRESETS: ${AUTO_WARMUP_PRESETS:-false}
+      AMAP_REQUEST_SPACING_MS: ${AMAP_REQUEST_SPACING_MS:-200}
+    expose:
+      - "3001"
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1024m
+    pids_limit: 256
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/v1/health').then(r=>process.exit(+!r.ok)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    cap_drop: ["ALL"]
+    cap_add: ["NET_BIND_SERVICE"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-}
+      PUBLIC_IP: ${PUBLIC_IP:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${CADDYFILE:-./deploy/Caddyfile.https}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      hedian:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

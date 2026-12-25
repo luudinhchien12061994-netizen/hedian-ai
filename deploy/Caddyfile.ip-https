@@ -1,0 +1,20 @@
+{
+	default_sni {$PUBLIC_IP}
+	cert_issuer acme {
+		profile shortlived
+	}
+}
+
+{$PUBLIC_IP} {
+	encode zstd gzip
+	header -Server
+	header Strict-Transport-Security "max-age=31536000"
+	@blocked path /.env* /.git* /wp-* /phpmyadmin* /*.php /*.sql /*.bak /*.asp /*.aspx /cgi-bin/*
+	respond @blocked 403
+	request_body {
+		max_size 128KB
+	}
+	reverse_proxy hedian:3001 {
+		flush_interval -1
+	}
+}

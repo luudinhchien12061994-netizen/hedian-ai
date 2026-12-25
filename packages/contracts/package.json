@@ -1,0 +1,5 @@
+{
+  "name":"@hedian/contracts","private":true,"version":"0.1.0","type":"module","exports":"./src/index.ts",
+  "scripts":{"typecheck":"tsc","build":"tsc"},
+  "dependencies":{"zod":"^4.1.12"}
+}

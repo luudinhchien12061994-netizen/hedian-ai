@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "method": "固定种子 20261208；北京、上海、杭州各抽取前两组，每组 3–4 人且恰有 1 位长辈公交成员。每组使用正式合聚计算一次，同时从同批候选和路线生成关怀/普通排名；候选上限 1，天气与模型解释关闭，HTTP 仅允许高德 Web 服务。候选端步行为合聚下车后至地点的末段公交方案步行；换乘与步行差值为关怀排名减普通排名，其他成员分钟差为关怀排名减普通排名。",
+  "seed": 20261208,
+  "generatedAt": "2026-12-08T14:50:56.689Z",
+  "appointment": "2026-12-09T18:30:00+08:00",
+  "qianyuCredits": 0,
+  "amapCalls": 204,
+  "careRule": {
+    "label": "长辈",
+    "maxWalk": 8,
+    "maxTransfers": 1,
+    "transferPenalty": 10,
+    "walkWeight": 1
+  },
+  "groups": [
+    {
+      "id": "beijing-1",
+      "city": "北京市",
+      "members": [
+        {
+          "station": "天宫院",
+          "coord": {
+            "lon": 116.319932,
+            "lat": 39.670342,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 95,
+          "care": "elder"
+        },
+        {
+          "station": "国贸",
+          "coord": {
+            "lon": 116.461841,
+            "lat": 39.909104,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 74
+        },
+        {
+          "station": "六里桥",
+          "coord": {
+            "lon": 116.302808,
+            "lat": 39.880239,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 81
+        },
+        {
+          "station": "宋家庄",
+          "coord": {
+            "lon": 116.428368,
+            "lat": 39.845849,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 89
+        }
+      ],
+      "status": "noFeasible",
+      "reason": "所有已核验候选均不满足约束",
+      "withCare": null,
+      "withoutCare": {
+        "candidateId": "cand_ea08c07b3dad15",
+        "name": "首航梅源商厦",
+        "elderTransfers": 2,
+        "elderCandidateSideWalkingMinutes": 9.8,
+        "elderJourneyMinutes": 80.96666666666667,
+        "otherMembersMinutes": 115.63333333333333
+      },
+      "changedWinner": null,
+      "elderTransfersDelta": null,
+      "elderCandidateSideWalkingDeltaMinutes": null,
+      "otherMembersDeltaMinutes": null
+    },
+    {
+      "id": "beijing-2",
+      "city": "北京市",
+      "members": [
+        {
+          "station": "西直门",
+          "coord": {
+            "lon": 116.355426,
+            "lat": 39.940474,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 100,
+          "care": "elder"
+        },
+        {
+          "station": "草桥",
+          "coord": {
+            "lon": 116.351387,
+            "lat": 39.845869,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 87
+        },
+        {
+          "station": "六里桥",
+          "coord": {
+            "lon": 116.302808,
+            "lat": 39.880239,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 87
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "withCare": {
+        "candidateId": "cand_ae06a02402ce54",
+        "name": "国华商场",
+        "elderTransfers": 0,
+        "elderCandidateSideWalkingMinutes": 2.183333333333333,
+        "elderJourneyMinutes": 21.6,
+        "otherMembersMinutes": 44.51666666666667
+      },
+      "withoutCare": {
+        "candidateId": "cand_ae06a02402ce54",
+        "name": "国华商场",
+        "elderTransfers": 0,
+        "elderCandidateSideWalkingMinutes": 2.183333333333333,
+        "elderJourneyMinutes": 21.6,
+        "otherMembersMinutes": 44.51666666666667
+      },
+      "changedWinner": false,
+      "elderTransfersDelta": 0,
+      "elderCandidateSideWalkingDeltaMinutes": 0,
+      "otherMembersDeltaMinutes": 0
+    },
+    {
+      "id": "shanghai-1",
+      "city": "上海市",
+      "members": [
+        {
+          "station": "陆家嘴",
+          "coord": {
+            "lon": 121.502129,
+            "lat": 31.238259,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 71
+        },
+        {
+          "station": "龙阳路",
+          "coord": {
+            "lon": 121.557634,
+            "lat": 31.203575,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 60,
+          "care": "elder"
+        },
+        {
+          "station": "南京东路",
+          "coord": {
+            "lon": 121.484628,
+            "lat": 31.238101,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 81
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "withCare": {
+        "candidateId": "cand_b7b06356943346",
+        "name": "彭氏农家大院(浦电路店)",
+        "elderTransfers": 1,
+        "elderCandidateSideWalkingMinutes": 1.8,
+        "elderJourneyMinutes": 41.1,
+        "otherMembersMinutes": 48.35
+      },
+      "withoutCare": {
+        "candidateId": "cand_dd95db3e35050a",
+        "name": "平壤高丽馆(松林路)",
+        "elderTransfers": 0,
+        "elderCandidateSideWalkingMinutes": 14.966666666666667,
+        "elderJourneyMinutes": 33.45,
+        "otherMembersMinutes": 58.016666666666666
+      },
+      "changedWinner": true,
+      "elderTransfersDelta": 1,
+      "elderCandidateSideWalkingDeltaMinutes": -13.166666666666666,
+      "otherMembersDeltaMinutes": -9.666666666666664
+    },
+    {
+      "id": "shanghai-2",
+      "city": "上海市",
+      "members": [
+        {
+          "station": "龙阳路",
+          "coord": {
+            "lon": 121.557634,
+            "lat": 31.203575,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 91,
+          "care": "elder"
+        },
+        {
+          "station": "上海火车站",
+          "coord": {
+            "lon": 121.457939,
+            "lat": 31.249632,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 65
+        },
+        {
+          "station": "徐家汇",
+          "coord": {
+            "lon": 121.436603,
+            "lat": 31.195514,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 64
+        },
+        {
+          "station": "虹桥火车站",
+          "coord": {
+            "lon": 121.31891,
+            "lat": 31.193987,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 84
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "withCare": {
+        "candidateId": "cand_6693fee420e628",
+        "name": "长宁区万宝国际广场",
+        "elderTransfers": 1,
+        "elderCandidateSideWalkingMinutes": 4.516666666666667,
+        "elderJourneyMinutes": 54.11666666666667,
+        "otherMembersMinutes": 72.86666666666667
+      },
+      "withoutCare": {
+        "candidateId": "cand_1a9cd5db983ef9",
+        "name": "鮨昇(泰安路店)",
+        "elderTransfers": 1,
+        "elderCandidateSideWalkingMinutes": 10.783333333333333,
+        "elderJourneyMinutes": 55.666666666666664,
+        "otherMembersMinutes": 64.58333333333334
+      },
+      "changedWinner": true,
+      "elderTransfersDelta": 0,
+      "elderCandidateSideWalkingDeltaMinutes": -6.266666666666667,
+      "otherMembersDeltaMinutes": 8.283333333333331
+    },
+    {
+      "id": "hangzhou-1",
+      "city": "杭州市",
+      "members": [
+        {
+          "station": "龙翔桥",
+          "coord": {
+            "lon": 120.164052,
+            "lat": 30.254642,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 82,
+          "care": "elder"
+        },
+        {
+          "station": "吴山广场",
+          "coord": {
+            "lon": 120.163854,
+            "lat": 30.23985,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 62
+        },
+        {
+          "station": "火车东站",
+          "coord": {
+            "lon": 120.213229,
+            "lat": 30.291459,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 86
+        },
+        {
+          "station": "文海南路",
+          "coord": {
+            "lon": 120.375052,
+            "lat": 30.310983,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 94
+        }
+      ],
+      "status": "completed",
+      "reason": null,
+      "withCare": {
+        "candidateId": "cand_39626c1ba91be9",
+        "name": "金海城B馆",
+        "elderTransfers": 0,
+        "elderCandidateSideWalkingMinutes": 3.716666666666667,
+        "elderJourneyMinutes": 34.016666666666666,
+        "otherMembersMinutes": 89.60000000000001
+      },
+      "withoutCare": {
+        "candidateId": "cand_39626c1ba91be9",
+        "name": "金海城B馆",
+        "elderTransfers": 0,
+        "elderCandidateSideWalkingMinutes": 3.716666666666667,
+        "elderJourneyMinutes": 34.016666666666666,
+        "otherMembersMinutes": 89.60000000000001
+      },
+      "changedWinner": false,
+      "elderTransfersDelta": 0,
+      "elderCandidateSideWalkingDeltaMinutes": 0,
+      "otherMembersDeltaMinutes": 0
+    },
+    {
+      "id": "hangzhou-2",
+      "city": "杭州市",
+      "members": [
+        {
+          "station": "龙翔桥",
+          "coord": {
+            "lon": 120.164052,
+            "lat": 30.254642,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "bicycling",
+          "maxMinutes": 77
+        },
+        {
+          "station": "凤起路",
+          "coord": {
+            "lon": 120.162887,
+            "lat": 30.263779,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "driving",
+          "maxMinutes": 95
+        },
+        {
+          "station": "文海南路",
+          "coord": {
+            "lon": 120.375052,
+            "lat": 30.310983,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 67,
+          "care": "elder"
+        },
+        {
+          "station": "城站",
+          "coord": {
+            "lon": 120.180768,
+            "lat": 30.244717,
+            "crs": "GCJ-02"
+          },
+          "travelMode": "transit",
+          "maxMinutes": 96
+        }
+      ],
+      "status": "insufficientData",
+      "reason": "路线或候选数据不足",
+      "withCare": null,
+      "withoutCare": {
+        "candidateId": "cand_fa35e8494372b8",
+        "name": "钱潮面馆",
+        "elderTransfers": 1,
+        "elderCandidateSideWalkingMinutes": 10.9,
+        "elderJourneyMinutes": 43.85,
+        "otherMembersMinutes": 117.61666666666667
+      },
+      "changedWinner": null,
+      "elderTransfersDelta": null,
+      "elderCandidateSideWalkingDeltaMinutes": null,
+      "otherMembersDeltaMinutes": null
+    }
+  ],
+  "summary": {
+    "groupCount": 6,
+    "completedGroups": 4,
+    "changedWinnerGroups": 2,
+    "unchangedWinnerGroups": 2,
+    "noFeasibleCareGroups": 1,
+    "worseForOtherMembersGroups": 1,
+    "pairedGroups": 4,
+    "meanElderTransfersChange": 0.25,
+    "meanElderCandidateSideWalkingChangeMinutes": -4.858333333333333,
+    "meanOtherMembersDeltaMinutes": -0.3458333333333332,
+    "groupComparisons": [
+      {
+        "groupId": "beijing-1",
+        "withCare": null,
+        "withoutCare": {
+          "transfers": 2,
+          "candidateSideWalkingMinutes": 9.8,
+          "journeyMinutes": 80.96666666666667
+        }
+      },
+      {
+        "groupId": "beijing-2",
+        "withCare": {
+          "transfers": 0,
+          "candidateSideWalkingMinutes": 2.183333333333333,
+          "journeyMinutes": 21.6
+        },
+        "withoutCare": {
+          "transfers": 0,
+          "candidateSideWalkingMinutes": 2.183333333333333,
+          "journeyMinutes": 21.6
+        }
+      },
+      {
+        "groupId": "shanghai-1",
+        "withCare": {
+          "transfers": 1,
+          "candidateSideWalkingMinutes": 1.8,
+          "journeyMinutes": 41.1
+        },
+        "withoutCare": {
+          "transfers": 0,
+          "candidateSideWalkingMinutes": 14.966666666666667,
+          "journeyMinutes": 33.45
+        }
+      },
+      {
+        "groupId": "shanghai-2",
+        "withCare": {
+          "transfers": 1,
+          "candidateSideWalkingMinutes": 4.516666666666667,
+          "journeyMinutes": 54.11666666666667
+        },
+        "withoutCare": {
+          "transfers": 1,
+          "candidateSideWalkingMinutes": 10.783333333333333,
+          "journeyMinutes": 55.666666666666664
+        }
+      },
+      {
+        "groupId": "hangzhou-1",
+        "withCare": {
+          "transfers": 0,
+          "candidateSideWalkingMinutes": 3.716666666666667,
+          "journeyMinutes": 34.016666666666666
+        },
+        "withoutCare": {
+          "transfers": 0,
+          "candidateSideWalkingMinutes": 3.716666666666667,
+          "journeyMinutes": 34.016666666666666
+        }
+      },
+      {
+        "groupId": "hangzhou-2",
+        "withCare": null,
+        "withoutCare": {
+          "transfers": 1,
+          "candidateSideWalkingMinutes": 10.9,
+          "journeyMinutes": 43.85
+        }
+      }
+    ]
+  }
+}

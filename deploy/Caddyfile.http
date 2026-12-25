@@ -1,0 +1,12 @@
+:80 {
+	encode zstd gzip
+	header -Server
+	@blocked path /.env* /.git* /wp-* /phpmyadmin* /*.php /*.sql /*.bak /*.asp /*.aspx /cgi-bin/*
+	respond @blocked 403
+	request_body {
+		max_size 128KB
+	}
+	reverse_proxy hedian:3001 {
+		flush_interval -1
+	}
+}
