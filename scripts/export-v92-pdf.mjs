@@ -105,14 +105,17 @@ for (const raw of lines) {
 }
 flushTable();
 
+const linkifyUrls = (s) =>
+  esc(s).replace(/(https:\/\/[^\s<>　｜]+)/g, '<a href="$1" style="color:inherit;text-decoration:underline;text-underline-offset:2pt;">$1</a>');
+
 const mastheadHtml = `
 <section class="masthead">
   <div class="mast-top">
     <span class="mast-pill">2026 高德空间智能开发者大赛 · 探图者计划（形式 B）</span>
-    <span class="mast-url">公网体验：https://47.110.60.37</span>
+    <span class="mast-url"><a href="https://47.110.60.37" style="color:inherit;text-decoration:none;">公网体验：https://47.110.60.37</a></span>
   </div>
   <h1>${esc(titleText)}</h1>
-  <div class="mast-sub">${esc(subtitleText)}</div>
+  <div class="mast-sub">${linkifyUrls(subtitleText)}</div>
   <div class="kpi-grid">
     <div class="kpi">
       <div class="kpi-val">10.92 <small>分钟</small></div>
@@ -231,7 +234,7 @@ try {
     displayHeaderFooter: true,
     margin: { top: "17mm", bottom: "16mm", left: "14mm", right: "14mm" },
     headerTemplate: `<div style="width:100%;font-size:7.5pt;color:#64748b;font-family:'Microsoft YaHei',sans-serif;padding:0 14mm;display:flex;justify-content:space-between;border-bottom:0.4pt solid #e2e8f0;padding-bottom:3pt;"><span>合点 AI V9.2 · 不替最远的人沉默，也不替绕路的人慷慨</span><span>2026 高德空间智能开发者大赛（形式 B）</span></div>`,
-    footerTemplate: `<div style="width:100%;font-size:7.5pt;color:#64748b;font-family:'Microsoft YaHei',sans-serif;padding:0 14mm;display:flex;justify-content:space-between;border-top:0.4pt solid #e2e8f0;padding-top:3pt;"><span>公网体验：https://47.110.60.37</span><span>第 <span class="pageNumber"></span> 页 / 共 <span class="totalPages"></span> 页</span></div>`,
+    footerTemplate: `<div style="width:100%;font-size:7.2pt;color:#64748b;font-family:'Microsoft YaHei',sans-serif;padding:0 14mm;display:flex;justify-content:space-between;border-top:0.4pt solid #e2e8f0;padding-top:3pt;"><span>公网体验：https://47.110.60.37　｜　GitHub：https://github.com/luudinhchien12061994-netizen/hedian-ai</span><span>第 <span class="pageNumber"></span> 页 / 共 <span class="totalPages"></span> 页</span></div>`,
   });
   console.log("Exported Executive V9.2 PDF:", PDF_PATH);
 } finally {

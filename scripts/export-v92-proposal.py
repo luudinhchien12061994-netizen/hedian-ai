@@ -271,14 +271,14 @@ def main():
 
         ftr = section.footer.paragraphs[0]
         ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r_f1 = ftr.add_run("公网体验：https://47.110.60.37　｜　第 ")
-        set_run_font(r_f1, size=8, color=MUTED_TEXT)
+        r_f1 = ftr.add_run("公网体验：https://47.110.60.37　｜　GitHub：https://github.com/luudinhchien12061994-netizen/hedian-ai　｜　第 ")
+        set_run_font(r_f1, size=7.5, color=MUTED_TEXT)
         add_field(ftr, "PAGE")
         r_f2 = ftr.add_run(" 页 / 共 ")
-        set_run_font(r_f2, size=8, color=MUTED_TEXT)
+        set_run_font(r_f2, size=7.5, color=MUTED_TEXT)
         add_field(ftr, "NUMPAGES")
         r_f3 = ftr.add_run(" 页")
-        set_run_font(r_f3, size=8, color=MUTED_TEXT)
+        set_run_font(r_f3, size=7.5, color=MUTED_TEXT)
 
     raw = MD.read_text(encoding="utf-8")
     body_md = raw.split("## 实机界面与核心能力展示")[0]

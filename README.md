@@ -11,6 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9+-3178C6?logo=typescript&logoColor=white)
 ![Automated Tests](https://img.shields.io/badge/automated%20tests-208%20passing-2ea44f)
 [![Live HTTPS](https://img.shields.io/badge/live%20HTTPS-47.110.60.37-0a66c2)](https://47.110.60.37)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-hedian--ai-181717?logo=github)](https://github.com/luudinhchien12061994-netizen/hedian-ai)
 [![MIT License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **不替最远的人沉默，也不替绕路的人慷慨。**
